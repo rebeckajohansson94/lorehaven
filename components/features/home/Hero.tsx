@@ -1,3 +1,3 @@
 export default function Hero() {
-  return <h1>Hero here</h1>;
+  return <h1 className="text-8xl">Lorehaven</h1>;
 }

@@ -1,0 +1,21 @@
+import BookInfo from "@/components/features/book/BookInfo";
+import TropeChips from "@/components/features/book/TropeChips";
+import SimilarBooks from "@/components/features/book/SimilarBooks";
+import ReviewSection from "@/components/features/book/ReviewSection";
+
+type BookPageProps = {
+  params: Promise<{ id: string }>;
+};
+
+export default async function BookPage({ params }: BookPageProps) {
+  const { id } = await params;
+
+  return (
+    <div>
+      <BookInfo />
+      <TropeChips />
+      <SimilarBooks />
+      <ReviewSection />
+    </div>
+  );
+}
