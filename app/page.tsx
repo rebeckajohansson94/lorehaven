@@ -9,6 +9,7 @@ export default function Home() {
       <Hero />
       <BookSuggestion />
       <SearchSection />
+      <SearchResults />
     </main>
   );
 }
