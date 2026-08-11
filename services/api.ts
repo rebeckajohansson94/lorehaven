@@ -76,7 +76,7 @@ function normalizeBook(raw: GoogleBooksAPI): Book {
 }
 
 // fetches fantasy books from Google Books in batches of up to 40. books without a useful description or books aimed at children are filtered out.if one batch does not provide enough usable books, the next batch is fetched, with a maximum of three requests to avoid unnecessary API calls.
-export async function getFantasyBooks(desiredCount = 12): Promise<Book[]> {
+export async function getFantasyBooks(desiredCount = 10): Promise<Book[]> {
   const apiKey = process.env.GOOGLE_BOOKS_API_KEY;
 
   // the API key is stored in .env.local instead of directly in the source code.

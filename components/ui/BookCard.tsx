@@ -1,3 +1,26 @@
-export default function BookCard() {
-  return <h1>Book Card</h1>;
+import type { Book } from "@/types/book";
+
+type BookCardProps = {
+  book: Book;
+};
+
+export default function BookCard({ book }: BookCardProps) {
+  return (
+    <div className="flex flex-col items-center gap-2 w-full">
+      <div className="w-full aspect-2/3 rounded-t-full overflow-hidden bg-gray-300 border-2 border-[#c9a961]">
+        {book.coverUrl && (
+          <img
+            src={book.coverUrl}
+            alt={book.title}
+            className="w-full h-full object-cover"
+          />
+        )}
+      </div>
+
+      <div className="text-center">
+        <p className="text-sm font-medium">{book.title}</p>
+        <p className="text-xs text-gray-500">{book.author}</p>
+      </div>
+    </div>
+  );
 }

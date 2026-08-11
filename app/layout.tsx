@@ -17,7 +17,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <Navbar />
-        {children}
+        <main className="max-w-6xl mx-auto px-6">{children}</main>
         <Footer />
       </body>
     </html>

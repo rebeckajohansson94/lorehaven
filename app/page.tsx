@@ -7,9 +7,9 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <BookSuggestion />
       <SearchSection />
       <SearchResults />
+      <BookSuggestion />
     </main>
   );
 }

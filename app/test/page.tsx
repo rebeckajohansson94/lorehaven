@@ -1,36 +1,23 @@
 import { getFantasyBooks } from "@/services/api";
+import BookList from "@/components/ui/BookList";
 
-// test data page
 export default async function Test2Page() {
   const books = await getFantasyBooks(10);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
-      <h1>{books.length} books with useful description</h1>
+    <div className="flex flex-col gap-10">
+      <BookList books={books} />
 
+      <h1>test data</h1>
       {books.map((book) => (
-        <div key={book.id} style={{ display: "flex", gap: "1rem" }}>
-          {book.coverUrl && (
-            <img
-              src={book.coverUrl}
-              alt={book.title}
-              width={120}
-              height={180}
-              loading="lazy"
-            />
-          )}
-
-          <div>
-            <h2>{book.title}</h2>
-            <p>{book.author}</p>
-            <p>{book.description}</p>
-
-            <p>
-              {book.rating
-                ? `⭐ ${book.rating.toFixed(1)} (${book.ratingsCount ?? 0})`
-                : "No Google Books rating yet"}
-            </p>
-          </div>
+        <div key={book.id}>
+          <p className="font-medium">{book.title}</p>
+          <p>{book.description}</p>
+          <p>
+            {book.rating
+              ? `⭐ ${book.rating.toFixed(1)} (${book.ratingsCount ?? 0})`
+              : "Inget Google Books-betyg"}
+          </p>
         </div>
       ))}
     </div>
