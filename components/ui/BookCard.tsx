@@ -7,7 +7,7 @@ type BookCardProps = {
 export default function BookCard({ book }: BookCardProps) {
   return (
     <div className="flex flex-col items-center gap-2 w-full">
-      <div className="w-full aspect-2/3 rounded-t-full overflow-hidden bg-gray-300 border-2 border-[#c9a961]">
+      <div className="w-full aspect-2/3 rounded-t-full overflow-hidden bg-gray-300 border-2 border-gold">
         {book.coverUrl && (
           <img
             src={book.coverUrl}

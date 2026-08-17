@@ -15,7 +15,7 @@ export default function Navbar() {
         <li>
           {/* purely decorative icon */}
           <div className="relative w-8 h-8 flex items-center justify-center">
-            <div className="absolute w-10 h-10 rounded-full bg-[#c9a961] opacity-40 blur-md" />
+            <div className="absolute w-10 h-10 rounded-full bg-gold opacity-40 blur-md" />
             <div className="relative w-6 h-6 rounded-full bg-black" />
           </div>
         </li>

@@ -18,8 +18,8 @@ export default function Button({
   // picks styles based on variant
   const variantStyles =
     variant === "filled"
-      ? "bg-[#c9a961] text-black"
-      : "border border-[#c9a961] text-[#c9a961]";
+      ? "bg-gold text-black"
+      : "border border-gold text-gold";
 
   return (
     <button

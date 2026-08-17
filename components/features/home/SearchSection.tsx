@@ -24,7 +24,7 @@ export default function SearchSection() {
         <input
           type="text"
           placeholder="A Court of Thorns and Roses, enemies to lovers, fae..."
-          className="flex-1 px-4 py-3 bg-transparent border border-[#c9a961] text-white placeholder:text-gray-500"
+          className="flex-1 px-4 py-3 bg-transparent border border-gold text-white placeholder:text-gray-500"
         />
         <Button>Search</Button>
       </div>

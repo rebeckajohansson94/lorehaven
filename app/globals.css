@@ -1,7 +1,15 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #000000;
+  --color-cream: #f5f0e8;
+  --color-gold: #c9a961;
+  --color-gold-dark: #8a6a1a;
+  --color-beige: #e8e0d8;
+}
+
 body {
-  background-color: black;
-  color: #f5f0e8;
+  background-color: var(--color-ink);
+  color: var(--color-cream);
   overflow-x: hidden;
 }
