@@ -19,7 +19,7 @@ export default function BookCard({ book }: BookCardProps) {
 
       <div className="text-center">
         <p className="text-sm font-medium">{book.title}</p>
-        <p className="text-xs text-gray-500">{book.author}</p>
+        <p className="text-xs text-gray-300">{book.author}</p>
       </div>
     </div>
   );

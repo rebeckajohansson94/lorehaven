@@ -28,7 +28,7 @@ export default function BookSuggestion() {
             {placeholderTropes.map((trope) => (
               <span
                 key={trope}
-                className="px-4 py-2 border border-gold-dark text-gold-dark font-medium text-sm cursor-pointer"
+                className="px-4 py-2 border border-gold-dark text-gold-dark font-medium text-sm"
               >
                 {trope}
               </span>

@@ -8,4 +8,7 @@ export type Book = {
   rating?: number;
   ratingsCount?: number;
   publishedYear?: number;
+  pageCount?: number;
+  publisher?: string;
+  categories?: string[];
 };
