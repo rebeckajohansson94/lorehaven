@@ -6,7 +6,6 @@ export type Book = {
   description: string;
   coverUrl?: string;
   rating?: number;
-  ratingsCount?: number;
   publishedYear?: number;
   pageCount?: number;
   publisher?: string;

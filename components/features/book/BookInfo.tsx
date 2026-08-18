@@ -21,19 +21,15 @@ export default function BookInfo() {
         <p className="italic text-gray-300 -mt-4">Author name</p>
 
         <div className="flex flex-col gap-1">
-          {/* rating showed based on ternary later */}
-          <div className="flex items-center gap-2">
+          {/* rating shown based on ternary later */}
+          <div className="flex items-center gap-1">
             <span className="text-2xl text-gold">4.6</span>
-            <span className="text-gold">★ ★ ★ ★ ★</span>
-            <span className="text-sm text-gray-300">
-              2,847 ratings on Lorehaven
-            </span>
+            <span className="text-gold">★</span>
+            <span className="text-sm text-gray-300">on Lorehaven</span>
           </div>
 
           <p className="text-sm text-gray-300">No ratings from Lorehaven yet</p>
-          <p className="text-xs text-gray-300">
-            Google Books: 4.3 ★ (312 ratings)
-          </p>
+          <p className="text-xs text-gray-300">Google Books: 4.3 ★</p>
           <p className="text-xs text-gray-300">
             No ratings from Google Books yet
           </p>

@@ -8,7 +8,6 @@ type GoogleBooksAPI = {
     authors?: string[];
     description?: string;
     averageRating?: number;
-    ratingsCount?: number;
     categories?: string[];
     publishedDate?: string;
     pageCount?: number;
@@ -72,7 +71,6 @@ function normalizeBook(raw: GoogleBooksAPI): Book {
     description: info.description ?? "",
     coverUrl: info.imageLinks?.thumbnail,
     rating: info.averageRating,
-    ratingsCount: info.ratingsCount,
     publishedYear: extractYear(info.publishedDate),
     pageCount: info.pageCount,
     publisher: info.publisher,
