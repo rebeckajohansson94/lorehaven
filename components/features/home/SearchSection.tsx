@@ -16,7 +16,10 @@ const placeholderTropes = [
 
 export default function SearchSection() {
   return (
-    <section className="flex flex-col items-center text-center gap-6 py-16">
+    <section
+      id="search"
+      className="flex flex-col items-center text-center gap-6 py-16"
+    >
       <h2 className="text-3xl">Find your next read</h2>
       <p className="text-sm text-gray-400">Search by title, author, or trope</p>
 

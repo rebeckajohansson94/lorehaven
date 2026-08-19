@@ -1,4 +1,5 @@
 import Button from "@/components/ui/Button";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -9,7 +10,9 @@ export default function Hero() {
 
       <h1 className="text-6xl">Lorehaven</h1>
 
-      <Button>Start your journey</Button>
+      <Link href="#search">
+        <Button>Start your journey</Button>
+      </Link>
     </section>
   );
 }
