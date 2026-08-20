@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { getFantasyBooks } from "@/services/api";
 import type { Trope } from "@/lib/tropeKeywords";
 import type { Book } from "@/types/book";
 
@@ -11,13 +10,30 @@ export function useSearch() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // searches for books using the current search text and selected tropes. the requested count can be increased when loading more results.
+  // sends the current search values to the server-side search route and stores the returned books
   async function search(count = desiredCount) {
     setIsLoading(true);
     setError(null);
 
     try {
-      const books = await getFantasyBooks(count, searchText, selectedTropes);
+      // builds the URL parameters for search text, result count and selected tropes.
+      const params = new URLSearchParams({
+        search: searchText,
+        count: String(count), // URL params are always strings, so the number is converted
+      });
+
+      // adds each selected trope name to the URL parameters.
+      selectedTropes.forEach((trope) => params.append("trope", trope.label));
+
+      // calls Lorehaven's own server-side route instead of Google Books directly, since this hook runs client-side and must never expose the Google Books API key
+      const res = await fetch(`/api/search?${params}`);
+
+      if (!res.ok) {
+        throw new Error("Search failed");
+      }
+
+      const books: Book[] = await res.json();
+
       setResults(books);
     } catch (err) {
       console.error(err);
@@ -27,14 +43,16 @@ export function useSearch() {
     }
   }
 
-  // increases the requested number of books by 10 and performs the search again with the new amount.
+  // requests 10 more books using the same search and trope filters.
   function loadMore() {
     const newCount = desiredCount + 10;
+
+    // saves the new count for later, but also sends it directly to search(), since the saved value isn't ready to use right away
     setDesiredCount(newCount);
     search(newCount);
   }
 
-  // resets the search state back to its initial values.
+  // clears the current search and returns the hook to its initial state.
   function clearResults() {
     setSearchText("");
     setSelectedTropes([]);
@@ -43,6 +61,7 @@ export function useSearch() {
     setError(null);
   }
 
+  // exposes only what components actually need.
   return {
     searchText,
     setSearchText,
