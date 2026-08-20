@@ -1,4 +1,7 @@
+"use client";
+
 import Button from "@/components/ui/Button";
+import ReviewModal from "./ReviewModal";
 
 const placeholderReviews = [
   {
@@ -37,10 +40,7 @@ export default function ReviewSection() {
           {placeholderReviews.map((review) => (
             <div key={review.id} className="border-b border-gold/20 pb-6">
               <p className="font-medium">{review.username}</p>
-              <span className="text-gold text-sm">
-                {"★".repeat(review.rating)}
-                {"☆".repeat(5 - review.rating)}
-              </span>
+              <span className="text-gold text-sm">★ ★ ★ ★ ☆</span>
               <p className="text-sm text-gray-300 mt-2">{review.text}</p>
             </div>
           ))}
@@ -52,6 +52,9 @@ export default function ReviewSection() {
           <p className="text-sm text-gray-300">No reviews yet</p>
         </div>
       </div>
+
+      {/* Modal test */}
+      {/* <ReviewModal onClose={() => {}} /> */}
     </section>
   );
 }

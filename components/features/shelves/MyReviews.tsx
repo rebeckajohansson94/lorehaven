@@ -27,10 +27,7 @@ export default function MyReviews() {
             <div className="flex items-start justify-between">
               <div>
                 <p className="font-medium">{review.bookTitle}</p>
-                <span className="text-gold text-sm">
-                  {"★".repeat(review.rating)}
-                  {"☆".repeat(5 - review.rating)}
-                </span>
+                <span className="text-gold text-sm">★ ★ ★ ★ ☆</span>
               </div>
 
               <div className="flex gap-4 text-sm">
