@@ -1,4 +1,6 @@
 import type { Book } from "@/types/book";
+import type { Trope } from "@/lib/tropeKeywords";
+import { filterBooksByTropes } from "@/lib/matchTropes";
 
 // only used internally in this file to describe Google's raw response, the rest of the app never needs this type, only the Book type
 type GoogleBooksAPI = {
@@ -78,8 +80,23 @@ function normalizeBook(raw: GoogleBooksAPI): Book {
   };
 }
 
+// builds the Google Books search query. if the user has entered a search term, it is added to the fantasy subject filter. if no search term is provided, it searches for fantasy books only.
+function buildQuery(searchText?: string): string {
+  const trimmedText = searchText?.trim();
+
+  if (trimmedText) {
+    return `${encodeURIComponent(trimmedText)}+subject:fantasy`;
+  }
+
+  return "subject:fantasy";
+}
+
 // fetches fantasy books from Google Books in batches of up to 40. books without a useful description or books aimed at children are filtered out.if one batch does not provide enough usable books, the next batch is fetched, with a maximum of three requests to avoid unnecessary API calls.
-export async function getFantasyBooks(desiredCount = 10): Promise<Book[]> {
+export async function getFantasyBooks(
+  desiredCount = 10,
+  searchText?: string,
+  selectedTropes?: Trope[],
+): Promise<Book[]> {
   const apiKey = process.env.GOOGLE_BOOKS_API_KEY;
 
   // the API key is stored in .env.local instead of directly in the source code.
@@ -87,12 +104,15 @@ export async function getFantasyBooks(desiredCount = 10): Promise<Book[]> {
     throw new Error("Google Books API key is missing");
   }
 
-  const collected: Book[] = [];
+  const results: Book[] = [];
   let startIndex = 0;
+
+  // builds the query once and reuses it for every batch attempt.
+  const query = buildQuery(searchText);
 
   for (let attempt = 0; attempt < 3; attempt++) {
     const res = await fetch(
-      `https://www.googleapis.com/books/v1/volumes?q=subject:fantasy&printType=books&maxResults=40&startIndex=${startIndex}&key=${apiKey}`,
+      `https://www.googleapis.com/books/v1/volumes?q=${query}&printType=books&maxResults=40&startIndex=${startIndex}&key=${apiKey}`,
     );
 
     // throws an error if Google Books returns an HTTP error.
@@ -106,7 +126,7 @@ export async function getFantasyBooks(desiredCount = 10): Promise<Book[]> {
     const rawBooks: GoogleBooksAPI[] = data.items ?? [];
 
     // first filter out books that do not meet Lorehaven's requirements, then convert the remaining Google Books data into Lorehaven's Book type.
-    const usableBooks = rawBooks
+    let usableBooks = rawBooks
       .filter((book) => {
         const info = book.volumeInfo;
 
@@ -117,10 +137,15 @@ export async function getFantasyBooks(desiredCount = 10): Promise<Book[]> {
       })
       .map(normalizeBook);
 
-    collected.push(...usableBooks);
+    // if tropes are selected, only keep books whose descriptions match all selected tropes.
+    if (selectedTropes?.length) {
+      usableBooks = filterBooksByTropes(usableBooks, selectedTropes);
+    }
 
-    // stop as soon as enough usable books have been collected.
-    if (collected.length >= desiredCount) {
+    results.push(...usableBooks);
+
+    // stop as soon as enough matching books have been collected.
+    if (results.length >= desiredCount) {
       break;
     }
 
@@ -129,5 +154,5 @@ export async function getFantasyBooks(desiredCount = 10): Promise<Book[]> {
   }
 
   // a batch may contain more books than requested, so only return the desired amount.
-  return collected.slice(0, desiredCount);
+  return results.slice(0, desiredCount);
 }
