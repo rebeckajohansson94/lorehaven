@@ -5,12 +5,12 @@ type BookListProps = {
   books: Book[];
 };
 
-export default function BookList({ books }: BookListProps) {
+export default function BookList({ books = [] }: BookListProps) {
   return (
     <div className="grid grid-cols-5 gap-4">
-      {/* {books.map((book) => (
+      {books.map((book) => (
         <BookCard key={book.id} book={book} />
-      ))} */}
+      ))}
     </div>
   );
 }

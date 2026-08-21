@@ -1,32 +1,34 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getFantasyBooks } from "@/services/api";
-import { tropeKeywords } from "@/lib/tropeKeywords";
 
-// handles requests from the useSearch hook and passes the search data to the server-side book service.
+import { searchBooks } from "@/services/api";
+
+// handles search requests from the client. this route acts as the middle layer between the client and hardcover, so the private hardcover api key never needs to be exposed in the browser.
 export async function GET(request: NextRequest) {
-  // gets the search values that the hook sent through the URL.
+  // gets the url parameters from the incoming request, example: /api/search?search=Fourth+Wing
   const searchParams = request.nextUrl.searchParams;
-  const searchText = searchParams.get("search") ?? undefined;
-  const desiredCount = Number(searchParams.get("count")) || 10;
-  const selectedTropeLabels = searchParams.getAll("trope");
 
-  // converts the selected trope names into the full Trope objects, including their keywords used for filtering.
-  const selectedTropes = tropeKeywords.filter((trope) =>
-    selectedTropeLabels.includes(trope.label),
-  );
+  // gets the value belonging to the "search" parameter. in the example above, searchText becomes "fourth wing".
+  const searchText = searchParams.get("search");
 
-  // sends the search data to the book service and returns the finished book results back to the hook as JSON.
-  try {
-    const books = await getFantasyBooks(
-      desiredCount,
-      searchText,
-      selectedTropes,
+  // stops empty searches before making an unnecessary request to hardcover.
+  if (!searchText?.trim()) {
+    return NextResponse.json(
+      { error: "Search text is required" },
+      { status: 400 },
     );
+  }
 
+  try {
+    // sends the search text to the book service, where the actual hardcover api request is made.
+    const books = await searchBooks(searchText);
+
+    // sends the finished book array back to the client as json.
     return NextResponse.json(books);
   } catch (err) {
+    // logs the original error on the server for debugging.
     console.error(err);
 
+    // sends a 500 response back to the client if the search fails.
     return NextResponse.json({ error: "Search failed" }, { status: 500 });
   }
 }

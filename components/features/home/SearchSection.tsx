@@ -1,41 +1,63 @@
+"use client";
+
 import Button from "@/components/ui/Button";
 
-// placeholder tropes - will come from a shared list once trope-matching logic exists
-const placeholderTropes = [
-  "All",
-  "Fae",
-  "Dragons",
-  "Romance",
-  "Epic quest",
-  "War",
-  "Werewolves",
-  "Vampires",
-  "Trials",
-  "Adventure",
-];
+import { tropeKeywords } from "@/lib/tropeKeywords";
+import type { Trope } from "@/lib/tropeKeywords";
 
-export default function SearchSection() {
+type SearchSectionProps = {
+  searchText: string;
+  setSearchText: (text: string) => void;
+  selectedTropes: Trope[];
+  searchByText: (text: string) => void;
+  toggleTrope: (trope: Trope) => void;
+};
+
+export default function SearchSection({
+  searchText,
+  setSearchText,
+  selectedTropes,
+  searchByText,
+  toggleTrope,
+}: SearchSectionProps) {
   return (
     <section
       id="search"
       className="flex flex-col items-center text-center gap-6 py-16"
     >
       <h2 className="text-3xl">Find your next read</h2>
-      <p className="text-sm text-gray-400">Search by title, author, or trope</p>
+
+      <p className="text-sm text-gray-400">Search by title or author</p>
 
       <div className="flex w-full max-w-xl">
         <input
           type="text"
-          placeholder="A Court of Thorns and Roses, enemies to lovers, fae..."
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+          placeholder="A Court of Thorns and Roses, Sarah J. Maas..."
           className="flex-1 px-4 py-3 bg-transparent border border-gold text-white placeholder:text-gray-500"
         />
-        <Button>Search</Button>
+
+        <Button onClick={() => searchByText(searchText)}>Search</Button>
       </div>
 
       <div className="flex flex-wrap justify-center gap-3">
-        {placeholderTropes.map((trope) => (
-          <Button key={trope}>{trope}</Button>
-        ))}
+        {/* checks if this trope is already selected */}
+        {tropeKeywords.map((trope) => {
+          const isSelected = selectedTropes.some(
+            (t) => t.label === trope.label,
+          );
+
+          return (
+            <Button
+              key={trope.label}
+              variant={isSelected ? "filled" : "outline"}
+              onClick={() => toggleTrope(trope)}
+            >
+              {trope.label}
+            </Button>
+          );
+        })}
       </div>
     </section>
   );

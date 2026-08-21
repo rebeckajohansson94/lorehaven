@@ -2,9 +2,9 @@ import BookList from "@/components/ui/BookList";
 import type { Book } from "@/types/book";
 
 type SearchResultsProps = {
-  books: Book[];
+  results: Book[];
 };
 
-export default function SearchResults({ books }: SearchResultsProps) {
-  return <BookList books={books} />;
+export default function SearchResults({ results }: SearchResultsProps) {
+  return <BookList books={results} />;
 }

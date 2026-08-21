@@ -29,7 +29,7 @@ export default function ReviewSection() {
           <div className="border border-gold/30 px-8 py-16 flex flex-col items-center gap-4">
             <span className="text-4xl text-gold">4.3</span>
             <span className="text-gold">★ ★ ★ ★</span>
-            <span className="text-xs text-gray-300">via Google Books</span>
+            <span className="text-xs text-gray-300">via HardCover API</span>
           </div>
 
           <Button variant="filled">Write a review</Button>
