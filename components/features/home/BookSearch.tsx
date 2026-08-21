@@ -1,22 +1,33 @@
 "use client";
 
+import { useState } from "react";
 import { useSearch } from "@/hooks/useSearch";
 import SearchSection from "./SearchSection";
 import SearchResults from "./SearchResults";
 
 export default function BookSearch() {
+  // gets all search state and functions from the search hook.
   const search = useSearch();
+
+  // controls how many books are currently visible.
+  const [visibleCount, setVisibleCount] = useState(10);
+
+  // shows only the number of books allowed by visibleCount.
+  const visibleResults = search.results.slice(0, visibleCount);
+
+  // shows 10 more books when the user clicks "load more".
+  function loadMore() {
+    setVisibleCount((prev) => prev + 10);
+  }
 
   return (
     <>
-      <SearchSection
-        searchText={search.searchText}
-        setSearchText={search.setSearchText}
-        selectedTropes={search.selectedTropes}
-        searchByText={search.searchByText}
-        toggleTrope={search.toggleTrope}
+      <SearchSection {...search} />
+      <SearchResults
+        results={visibleResults}
+        hasMore={visibleCount < search.results.length}
+        onLoadMore={loadMore}
       />
-      <SearchResults results={search.results} />
     </>
   );
 }

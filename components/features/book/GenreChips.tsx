@@ -1,25 +1,25 @@
-const placeholderTropes = [
-  "Fae",
-  "Enemies to lovers",
-  "Vampires",
-  "Deadly trials",
-  "Quest",
-];
+type GenreChipsProps = {
+  genres?: string[];
+};
 
-export default function TropeChips() {
+export default function GenreChips({ genres = [] }: GenreChipsProps) {
+  if (genres.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-2">
       <h2 className="text-xs text-beige tracking-widest uppercase mb-4">
-        Tropes in this book
+        Genres & themes
       </h2>
 
       <div className="flex flex-wrap gap-3">
-        {placeholderTropes.map((trope) => (
+        {genres.map((genre) => (
           <span
-            key={trope}
+            key={genre}
             className="px-3 py-1.5 border border-gold text-gold text-xs tracking-wide uppercase"
           >
-            {trope}
+            {genre}
           </span>
         ))}
       </div>

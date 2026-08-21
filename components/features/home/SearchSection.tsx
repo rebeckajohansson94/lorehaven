@@ -1,24 +1,25 @@
 "use client";
 
 import Button from "@/components/ui/Button";
-
-import { tropeKeywords } from "@/lib/tropeKeywords";
-import type { Trope } from "@/lib/tropeKeywords";
+import { subgenres } from "@/lib/subgenres";
+import type { Subgenre } from "@/lib/subgenres";
 
 type SearchSectionProps = {
   searchText: string;
   setSearchText: (text: string) => void;
-  selectedTropes: Trope[];
+  selectedSubgenre: Subgenre | null;
   searchByText: (text: string) => void;
-  toggleTrope: (trope: Trope) => void;
+  selectSubgenre: (subgenre: Subgenre) => void;
+  clearResults: () => void;
 };
 
 export default function SearchSection({
   searchText,
   setSearchText,
-  selectedTropes,
+  selectedSubgenre,
   searchByText,
-  toggleTrope,
+  selectSubgenre,
+  clearResults,
 }: SearchSectionProps) {
   return (
     <section
@@ -26,7 +27,6 @@ export default function SearchSection({
       className="flex flex-col items-center text-center gap-6 py-16"
     >
       <h2 className="text-3xl">Find your next read</h2>
-
       <p className="text-sm text-gray-400">Search by title or author</p>
 
       <div className="flex w-full max-w-xl">
@@ -37,24 +37,27 @@ export default function SearchSection({
           placeholder="A Court of Thorns and Roses, Sarah J. Maas..."
           className="flex-1 px-4 py-3 bg-transparent border border-gold text-white placeholder:text-gray-500"
         />
-
         <Button onClick={() => searchByText(searchText)}>Search</Button>
       </div>
 
       <div className="flex flex-wrap justify-center gap-3">
-        {/* checks if this trope is already selected */}
-        {tropeKeywords.map((trope) => {
-          const isSelected = selectedTropes.some(
-            (t) => t.label === trope.label,
-          );
+        {/* creates one button for each subgenre and handles its selected state. */}
+        {subgenres.map((subgenre) => {
+          const isSelected = selectedSubgenre?.label === subgenre.label;
 
           return (
             <Button
-              key={trope.label}
+              key={subgenre.label}
               variant={isSelected ? "filled" : "outline"}
-              onClick={() => toggleTrope(trope)}
+              onClick={() => {
+                if (isSelected) {
+                  clearResults();
+                } else {
+                  selectSubgenre(subgenre);
+                }
+              }}
             >
-              {trope.label}
+              {subgenre.label}
             </Button>
           );
         })}

@@ -19,13 +19,15 @@ export default function CurrentlyReading() {
 
           <div className="flex flex-wrap gap-2">
             <span className="px-3 py-1 border border-gold text-gold text-xs uppercase tracking-wide">
-              Fae
+              Adventure Fantasy
             </span>
+
             <span className="px-3 py-1 border border-gold text-gold text-xs uppercase tracking-wide">
-              Political marriage
+              Romantasy
             </span>
+
             <span className="px-3 py-1 border border-gold text-gold text-xs uppercase tracking-wide">
-              Dark romance
+              High Fantasy
             </span>
           </div>
 
