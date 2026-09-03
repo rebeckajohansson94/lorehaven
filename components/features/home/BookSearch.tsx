@@ -20,6 +20,12 @@ export default function BookSearch() {
     setVisibleCount((prev) => prev + 10);
   }
 
+  // clears the search results and resets visibleCount back to the initial value.
+  function clearResults() {
+    search.clearResults();
+    setVisibleCount(10);
+  }
+
   return (
     <>
       <SearchSection {...search} />
@@ -27,6 +33,7 @@ export default function BookSearch() {
         results={visibleResults}
         hasMore={visibleCount < search.results.length}
         onLoadMore={loadMore}
+        onClearResults={clearResults}
       />
     </>
   );

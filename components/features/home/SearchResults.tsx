@@ -6,23 +6,30 @@ type SearchResultsProps = {
   results: Book[];
   hasMore: boolean;
   onLoadMore: () => void;
+  onClearResults: () => void;
 };
 
 export default function SearchResults({
   results,
   hasMore,
   onLoadMore,
+  onClearResults,
 }: SearchResultsProps) {
   return (
     <>
       <BookList books={results} />
-      {hasMore && (
-        <div className="flex justify-center mt-8">
+      <div className="flex justify-center gap-4 mt-8">
+        {hasMore && (
           <Button variant="outline" onClick={onLoadMore}>
             Load more
           </Button>
-        </div>
-      )}
+        )}
+        {results.length > 0 && (
+          <Button variant="outline" onClick={onClearResults}>
+            Clear results
+          </Button>
+        )}
+      </div>
     </>
   );
 }
