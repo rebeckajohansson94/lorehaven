@@ -8,9 +8,9 @@ import {
   matchesSubgenre,
   searchHardcover,
   type HardcoverBook,
-} from "@/services/hardcover";
+} from "@/services/hardcover-search";
 
-// converts Hardcover's book structure into Lorehaven's own Book type, so the rest of the app can work with the same field names.
+// converts Hardcover's search result into Lorehaven's own Book type, so the rest of the app can use the same field names everywhere.
 function normalizeBook(raw: HardcoverBook): Book {
   return {
     id: raw.id,
@@ -25,66 +25,68 @@ function normalizeBook(raw: HardcoverBook): Book {
   };
 }
 
-// searches Hardcover using the title or author entered by the user. books without a description or cover, and children's books, are removed.
+// contains the basic filters that all search results must pass. a usable book needs a description, a cover and must not be for children.
+function isUsableBook(book: HardcoverBook): boolean {
+  return (
+    hasUsableDescription(book.description) &&
+    hasCover(book.image) &&
+    !isBookForChildren(book.genres)
+  );
+}
+
+// searches Hardcover using the title or author entered by the user. only books that pass the basic filters are returned to the app.
 export async function searchBooks(searchText: string): Promise<Book[]> {
   const rawBooks = await searchHardcover(searchText.trim());
 
-  return rawBooks
-    .filter(
-      (book) =>
-        hasUsableDescription(book.description) &&
-        hasCover(book.image) &&
-        !isBookForChildren(book.genres),
-    )
-    .map(normalizeBook);
+  return rawBooks.filter(isUsableBook).map(normalizeBook);
 }
 
-// searches Hardcover using all search terms belonging to the selected subgenre. two pages are fetched per term to create a larger pool before filtering.
+// searches Hardcover using every search term belonging to the selected subgenre. two pages are fetched for each term to create a larger pool before filtering.
 export async function searchBySubgenre(subgenre: Subgenre): Promise<Book[]> {
   const pagesPerTerm = 2;
 
-  // creates one request for every combination of search term and page. for example, 3 search terms × 2 pages creates 6 Hardcover requests.
+  // randomly chooses a starting page between 1 and 4. this gives more variation while keeping the search within the earlier result pages.
+  const startPage = Math.floor(Math.random() * 4) + 1;
+
+  // creates one request for every search term and page.
+  // depending on startPage, two pages between 1 and 5 are fetched.
   const searches = subgenre.searchTerms.flatMap((term) =>
     Array.from({ length: pagesPerTerm }, (_, index) =>
-      searchHardcover(term, index + 1),
+      searchHardcover(term, startPage + index),
     ),
   );
 
-  // runs the requests in parallel. allSettled lets the search continue even if one individual Hardcover request fails.
+  // runs all searches in parallel and keeps successful requests even if one individual Hardcover request fails.
   const results = await Promise.allSettled(searches);
 
-  // removes failed requests and keeps the book arrays from successful ones.
-  const successfulResults = results
-    .filter(
-      (result): result is PromiseFulfilledResult<HardcoverBook[]> =>
-        result.status === "fulfilled",
-    )
-    .map((result) => result.value);
+  const successfulResults: HardcoverBook[][] = [];
 
-  // if every Hardcover request failed, an error is sent back instead of treating the result as a successful search with no books.
+  results.forEach((result) => {
+    if (result.status === "fulfilled") {
+      successfulResults.push(result.value);
+    }
+  });
+
+  // if every request failed, the whole subgenre search is treated as failed.
   if (successfulResults.length === 0) {
     throw new Error("All Hardcover subgenre searches failed");
   }
 
-  // combines the successful responses into one large array.
+  // combines all successful result arrays into one larger array.
   const rawBooks = successfulResults.flat();
 
-  // removes duplicates by using the Hardcover book id as a unique key.
+  // removes duplicate books using the Hardcover book id.
   const uniqueBooks = Array.from(
     new Map(rawBooks.map((book) => [book.id, book])).values(),
   );
 
-  // removes unusable books and keeps only books whose genres or description match the keywords for the selected subgenre.
+  // keeps usable books that also match at least one keyword belonging to the selected subgenre.
   const filteredBooks = uniqueBooks
     .filter(
-      (book) =>
-        hasUsableDescription(book.description) &&
-        hasCover(book.image) &&
-        !isBookForChildren(book.genres) &&
-        matchesSubgenre(book, subgenre.keywords),
+      (book) => isUsableBook(book) && matchesSubgenre(book, subgenre.keywords),
     )
     .map(normalizeBook);
 
-  // shuffles the final result so the books are not always shown in exactly the same order the first time a subgenre is fetched.
+  // changes the order of the final result before it is shown.
   return filteredBooks.sort(() => Math.random() - 0.5);
 }
