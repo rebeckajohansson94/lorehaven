@@ -2,9 +2,7 @@ import type { Book } from "@/types/book";
 import type { Subgenre } from "@/lib/subgenres";
 
 import {
-  hasCover,
-  hasUsableDescription,
-  isBookForChildren,
+  isUsableBook,
   matchesSubgenre,
   searchHardcover,
   type HardcoverBook,
@@ -23,15 +21,6 @@ function normalizeBook(raw: HardcoverBook): Book {
     pageCount: raw.pages,
     categories: raw.genres,
   };
-}
-
-// contains the basic filters that all search results must pass. a usable book needs a description, a cover and must not be for children.
-function isUsableBook(book: HardcoverBook): boolean {
-  return (
-    hasUsableDescription(book.description) &&
-    hasCover(book.image) &&
-    !isBookForChildren(book.genres)
-  );
 }
 
 // searches Hardcover using the title or author entered by the user. only books that pass the basic filters are returned to the app.

@@ -56,6 +56,15 @@ export function hasCover(image?: { url?: string }): boolean {
   return Boolean(image?.url);
 }
 
+// checks that a book has the basic data needed before it is used in Lorehaven.
+export function isUsableBook(book: HardcoverBook): boolean {
+  return (
+    hasUsableDescription(book.description) &&
+    hasCover(book.image) &&
+    !isBookForChildren(book.genres)
+  );
+}
+
 // checks the book's description and genres for at least one keyword belonging to the selected Lorehaven subgenre.
 export function matchesSubgenre(
   book: HardcoverBook,
