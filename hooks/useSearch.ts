@@ -2,11 +2,6 @@ import { useRef, useState } from "react";
 import type { Subgenre } from "@/lib/subgenres";
 import type { Book } from "@/types/book";
 
-// shuffles a copy of the books to give the user a different order, without changing the original array stored in the cache.
-function shuffleBooks(books: Book[]): Book[] {
-  return [...books].sort(() => Math.random() - 0.5);
-}
-
 export function useSearch() {
   const [searchText, setSearchText] = useState("");
   const [selectedSubgenre, setSelectedSubgenre] = useState<Subgenre | null>(
@@ -62,9 +57,9 @@ export function useSearch() {
     const cachedBooks = subgenreCache.current[subgenre.label];
 
     if (cachedBooks) {
-      // reuses and shuffles the cached books instead of calling the api again.
+      // reuses the cached books instead of calling the api again.
       setIsLoading(false);
-      setResults(shuffleBooks(cachedBooks));
+      setResults(cachedBooks);
       return;
     }
 
@@ -84,7 +79,7 @@ export function useSearch() {
 
       const books: Book[] = await res.json();
 
-      // saves the fetched books in the cache so the same subgenre, can be reused without another api request during this session.
+      // saves the fetched books in the cache so the same subgenre can be reused without another api request during this session.
       subgenreCache.current[subgenre.label] = books;
 
       setResults(books);

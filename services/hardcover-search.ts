@@ -2,7 +2,7 @@
 
 import { fetchFromHardcover } from "@/services/hardcover-client";
 
-// describes a book returned from Hardcover's search. these field names come directly from Hardcover's search response.
+// describes a book returned from Hardcover's search.
 export type HardcoverBook = {
   id: string;
   title: string;
@@ -26,6 +26,35 @@ type HardcoverSearchData = {
       }[];
     };
   };
+};
+
+// describes a book returned by Hardcover's books query.
+type HardcoverGenreBook = {
+  id: string;
+  title: string;
+  description?: string;
+  rating?: number;
+  release_year?: number;
+  pages?: number;
+  users_read_count?: number;
+  cached_tags?: {
+    Genre?: {
+      tag: string;
+    }[];
+  };
+  contributions?: {
+    author?: {
+      name?: string;
+    };
+  }[];
+  image?: {
+    url?: string;
+  };
+};
+
+// describes the structure returned by Hardcover's books query.
+type HardcoverGenreData = {
+  books?: HardcoverGenreBook[];
 };
 
 // genre words used to identify books that should be removed because Lorehaven is not intended for children's books.
@@ -65,28 +94,13 @@ export function isUsableBook(book: HardcoverBook): boolean {
   );
 }
 
-// checks the book's description and genres for at least one keyword belonging to the selected Lorehaven subgenre.
-export function matchesSubgenre(
-  book: HardcoverBook,
-  keywords: string[],
-): boolean {
-  const searchableText = [book.description, ...(book.genres ?? [])]
-    .join(" ")
-    .toLowerCase();
-
-  return keywords.some((keyword) =>
-    searchableText.includes(keyword.toLowerCase()),
-  );
-}
-
-// searches Hardcover for one search term and one result page. the search text is converted to a safe string before being added to the query.
+// searches Hardcover for one search term and one result page.
 export async function searchHardcover(
   searchTerm: string,
   page = 1,
 ): Promise<HardcoverBook[]> {
   const safeSearchTerm = JSON.stringify(searchTerm);
 
-  // asks Hardcover for up to 50 search results from the requested page.
   const query = `
     {
       search(
@@ -102,9 +116,65 @@ export async function searchHardcover(
 
   const data = await fetchFromHardcover<HardcoverSearchData>(query);
 
-  // Hardcover stores each matching book inside a search hit. this extracts the actual books and returns them as a simple array.
   const searchHits = data.data?.search?.results?.hits ?? [];
   const books = searchHits.map((searchHit) => searchHit.document);
 
   return books;
+}
+
+// gets popular books that belong to a specific Hardcover genre.
+export async function browseHardcoverGenre(
+  genre: string,
+): Promise<HardcoverBook[]> {
+  const safeGenre = JSON.stringify(genre);
+
+  const query = `
+    {
+      books(
+        limit: 50
+        where: {
+          cached_tags: {
+            _contains: {
+              Genre: [{ tag: ${safeGenre} }]
+            }
+          }
+        }
+        order_by: { users_read_count: desc }
+      ) {
+        id
+        title
+        description
+        rating
+        release_year
+        pages
+        cached_tags
+        contributions {
+          author {
+            name
+          }
+        }
+        image {
+          url
+        }
+      }
+    }
+  `;
+
+  const data = await fetchFromHardcover<HardcoverGenreData>(query);
+  const books = data.data?.books ?? [];
+
+  // converts genre results to the same structure used by the rest of Lorehaven.
+  return books.map((book) => ({
+    id: book.id,
+    title: book.title,
+    author_names: book.contributions
+      ?.map((contribution) => contribution.author?.name)
+      .filter((name): name is string => Boolean(name)),
+    description: book.description,
+    rating: book.rating,
+    release_year: book.release_year,
+    pages: book.pages,
+    genres: book.cached_tags?.Genre?.map((genre) => genre.tag),
+    image: book.image,
+  }));
 }

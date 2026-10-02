@@ -3,6 +3,7 @@ type ButtonProps = {
   variant?: "filled" | "outline";
   children: React.ReactNode;
   onClick?: () => void;
+  disabled?: boolean;
   className?: string;
 };
 

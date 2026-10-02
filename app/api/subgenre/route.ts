@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   // gets the selected subgenre label from the url, for example ?label=Romantasy.
   const label = request.nextUrl.searchParams.get("label");
 
-  // finds the matching subgenre object with its search terms and keywords.
+  // finds the matching subgenre and its Hardcover genre.
   const subgenre = subgenres.find((s) => s.label === label);
 
   // stops the request if the subgenre does not exist.
@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    // searches Hardcover and filters the results for the selected subgenre.
+    // gets popular books from the selected Hardcover genre.
     const books = await searchBySubgenre(subgenre);
 
     // sends the matching books back to the frontend as json.

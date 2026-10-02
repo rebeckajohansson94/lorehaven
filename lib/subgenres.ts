@@ -1,67 +1,24 @@
 export type Subgenre = {
   label: string;
-  searchTerms: string[];
-  keywords: string[];
+  hardcoverGenre: string;
 };
 
-// defines the fantasy subgenres used for browsing. searchTerms are sent to Hardcover to find possible books, while keywords are used afterwards to filter the results locally.
+// defines the fantasy subgenres used for browsing and their matching Hardcover genre tags.
 export const subgenres: Subgenre[] = [
   {
     label: "Romantasy",
-    searchTerms: ["fantasy romance", "fae romance", "romantic fantasy"],
-    keywords: [
-      "romantasy",
-      "fantasy romance",
-      "romantic fantasy",
-      "romance",
-      "fae",
-      "love",
-    ],
+    hardcoverGenre: "Romantasy",
   },
   {
     label: "Dark Fantasy",
-    searchTerms: ["dark fantasy", "gothic fantasy", "dark romantasy"],
-    keywords: [
-      "dark fantasy",
-      "dark romantasy",
-      "gothic",
-      "dark magic",
-      "curse",
-      "cursed",
-      "demon",
-      "blood magic",
-      "dark",
-      "captor",
-      "villain",
-      "monster",
-      "cruel",
-    ],
+    hardcoverGenre: "Dark Fantasy",
   },
   {
     label: "Epic Fantasy",
-    searchTerms: [
-      "high fantasy",
-      "fantasy kingdom",
-      "fantasy war",
-      "fantasy saga",
-    ],
-    keywords: [
-      "epic fantasy",
-      "high fantasy",
-      "kingdom",
-      "war",
-      "prophecy",
-      "quest",
-      "empire",
-      "realm",
-      "throne",
-      "battle",
-      "saga",
-    ],
+    hardcoverGenre: "Epic Fantasy",
   },
   {
-    label: "Adventure Fantasy",
-    searchTerms: ["adventure fantasy", "fantasy quest"],
-    keywords: ["adventure", "quest", "journey", "expedition", "warrior"],
+    label: "Urban Fantasy",
+    hardcoverGenre: "Urban Fantasy",
   },
 ];
