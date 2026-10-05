@@ -9,7 +9,7 @@ import {
 } from "@/services/hardcover-search";
 
 // converts Hardcover's result into Lorehaven's own Book type, so the rest of the app can use the same field names everywhere.
-function normalizeBook(raw: HardcoverBook): Book {
+export function normalizeBook(raw: HardcoverBook): Book {
   return {
     id: raw.id,
     title: raw.title,

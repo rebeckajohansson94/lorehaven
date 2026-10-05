@@ -14,14 +14,14 @@ export function useSearch() {
   // stores already fetched subgenre results while the page is open. useRef keeps the data between renders without causing extra renders.
   const subgenreCache = useRef<Record<string, Book[]>>({});
 
-  // handles a text search by sending the user's search text to Lorehaven's search api route and storing the returned books.
+  // handles a text search by sending the user's search text to Lorehaven's search API route and storing the returned books.
   async function searchByText(text: string) {
     setIsLoading(true);
     setError(null);
     setSelectedSubgenre(null);
 
     try {
-      // creates the search parameter used in the request url.
+      // creates the search parameter used in the request URL.
       const params = new URLSearchParams({
         search: text.trim(),
       });
@@ -33,7 +33,7 @@ export function useSearch() {
         throw new Error("Search failed");
       }
 
-      // converts the json response into books and stores them as results.
+      // converts the JSON response into books and stores them as results.
       const books: Book[] = await res.json();
       setResults(books);
     } catch (err) {
@@ -47,7 +47,7 @@ export function useSearch() {
     }
   }
 
-  // handles subgenre browsing and first checks if the books have already been fetched before making another api request.
+  // handles subgenre browsing and first checks if the books have already been fetched before making another API request.
   async function selectSubgenre(subgenre: Subgenre) {
     setError(null);
     setSearchText("");
@@ -57,7 +57,7 @@ export function useSearch() {
     const cachedBooks = subgenreCache.current[subgenre.label];
 
     if (cachedBooks) {
-      // reuses the cached books instead of calling the api again.
+      // reuses the cached books instead of calling the API again. the books keep the same shuffled order while the page is open.
       setIsLoading(false);
       setResults(cachedBooks);
       return;
@@ -66,7 +66,7 @@ export function useSearch() {
     setIsLoading(true);
 
     try {
-      // sends the selected subgenre label to the subgenre api route.
+      // sends the selected subgenre label to the subgenre API route.
       const params = new URLSearchParams({
         label: subgenre.label,
       });
@@ -79,10 +79,13 @@ export function useSearch() {
 
       const books: Book[] = await res.json();
 
-      // saves the fetched books in the cache so the same subgenre can be reused without another api request during this session.
-      subgenreCache.current[subgenre.label] = books;
+      // shuffles the fetched books once so the most popular books are not always displayed in exactly the same order.
+      const shuffledBooks = [...books].sort(() => Math.random() - 0.5);
 
-      setResults(books);
+      // saves the shuffled books in the cache. if the same subgenre is selected again, the cached order is reused instead of shuffling again or making another API request.
+      subgenreCache.current[subgenre.label] = shuffledBooks;
+
+      setResults(shuffledBooks);
     } catch (err) {
       console.error(err);
 
