@@ -21,7 +21,7 @@ export default function Navbar() {
         </li>
 
         <li>
-          <Link href="/shelves">My Shelves</Link>
+          <Link href="/library">My Library</Link>
         </li>
       </ul>
 

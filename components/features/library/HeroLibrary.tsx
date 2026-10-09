@@ -1,4 +1,4 @@
-export default function ShelvesHero() {
+export default function HeroLibrary() {
   return (
     <section className="relative bg-black h-[85vh] flex items-end justify-center">
       {/* three arches, building a window-feeling */}
@@ -13,7 +13,7 @@ export default function ShelvesHero() {
         <p className="text-sm text-gold tracking-widest uppercase">
           Your collection
         </p>
-        <h1 className="text-7xl text-white mix-blend-difference">My shelves</h1>
+        <h1 className="text-7xl text-white mix-blend-difference">My Library</h1>
       </div>
     </section>
   );
