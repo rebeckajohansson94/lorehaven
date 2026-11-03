@@ -11,10 +11,12 @@ export default function Button({
   variant = "outline",
   children,
   onClick,
+  disabled,
   className = "",
 }: ButtonProps) {
   // shared by both variants
-  const baseStyles = "px-6 py-3 text-sm cursor-pointer";
+  const baseStyles =
+    "px-6 py-3 text-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
   // picks styles based on variant
   const variantStyles =
@@ -25,6 +27,7 @@ export default function Button({
   return (
     <button
       onClick={onClick}
+      disabled={disabled}
       // className comes last, and can use ! to force-override a color from variantStyles (example: BookSuggestion's darker gold)
       className={`${baseStyles} ${variantStyles} ${className}`}
     >
