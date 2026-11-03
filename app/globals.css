@@ -6,12 +6,28 @@
   --color-burgundy: #2e1217;
   --color-cream: #f5f0e8;
   --color-gold: #c9a961;
-  --color-gold-dark: #8a6a1a;
   --color-beige: #e8e0d8;
+}
+
+/* connects the fonts from layout.tsx to tailwind */
+@theme inline {
+  --font-sans: var(--font-jost);
+  --font-display: var(--font-cormorant);
 }
 
 body {
   background-color: var(--color-ink);
   color: var(--color-cream);
   overflow-x: hidden;
+}
+
+/* all headings use the italic display font */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+  }
 }

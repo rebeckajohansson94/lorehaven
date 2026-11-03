@@ -16,19 +16,19 @@ export default function Button({
 }: ButtonProps) {
   // shared by both variants
   const baseStyles =
-    "px-6 py-3 text-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+    "px-6 py-3 text-sm font-medium tracking-wide cursor-pointer transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed";
 
-  // picks styles based on variant
+  // picks styles based on variant, with a hover effect for each
   const variantStyles =
     variant === "filled"
-      ? "bg-gold text-black"
-      : "border border-gold text-gold";
+      ? "bg-gold text-night border border-gold hover:bg-gold/80"
+      : "border border-gold text-gold hover:bg-gold hover:text-night";
 
   return (
     <button
       onClick={onClick}
       disabled={disabled}
-      // className comes last, and can use ! to force-override a color from variantStyles (example: BookSuggestion's darker gold)
+      // className comes last, and can use ! to force-override a color from variantStyles
       className={`${baseStyles} ${variantStyles} ${className}`}
     >
       {children}
