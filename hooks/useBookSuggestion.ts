@@ -1,19 +1,19 @@
 import { useEffect, useState } from "react";
-import type { HardcoverBook } from "@/services/hardcover-search";
+import type { Book } from "@/types/book";
 
-export function useNextObsession() {
-  const [book, setBook] = useState<HardcoverBook | null>(null);
+export function useBookSuggestion() {
+  const [book, setBook] = useState<Book | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // fetches a new random book suggestion from the Next Obsession api route.
+  // fetches a new random book suggestion from the book suggestion api route.
   async function getNewBook() {
     setIsLoading(true);
     setError(null);
 
     try {
       // asks the server route for one random book suggestion.
-      const res = await fetch("/api/next-obsession");
+      const res = await fetch("/api/book-suggestion");
 
       // stops if the server could not return a book.
       if (!res.ok) {
@@ -21,7 +21,7 @@ export function useNextObsession() {
       }
 
       // converts the JSON response into a book object.
-      const newBook: HardcoverBook = await res.json();
+      const newBook: Book = await res.json();
 
       // saves the book so the component can display it.
       setBook(newBook);

@@ -1,29 +1,20 @@
 import Button from "@/components/ui/Button";
 import Divider from "@/components/ui/Divider";
 import GenreChips from "./GenreChips";
-
-import type { HardcoverBookDetail } from "@/services/hardcover-book";
+import type { Book } from "@/types/book";
 
 type BookInfoProps = {
-  book: HardcoverBookDetail | null;
+  book: Book;
 };
 
 export default function BookInfo({ book }: BookInfoProps) {
-  if (!book) {
-    return <p>Book not found.</p>;
-  }
-
-  const author = book.contributions?.[0]?.author?.name ?? "Unknown author";
-
-  const genres = book.cached_tags?.Genre?.map((genre) => genre.tag) ?? [];
-
   return (
     <section className="flex gap-12 py-16">
       <div className="w-64 shrink-0 flex flex-col gap-4">
         <div className="w-full aspect-2/3 rounded-t-full overflow-hidden bg-gray-300 border-2 border-gold">
-          {book.image?.url && (
+          {book.coverUrl && (
             <img
-              src={book.image.url}
+              src={book.coverUrl}
               alt={book.title}
               className="w-full h-full object-cover"
             />
@@ -39,7 +30,7 @@ export default function BookInfo({ book }: BookInfoProps) {
       <div className="flex flex-col gap-6">
         <h1 className="text-4xl">{book.title}</h1>
 
-        <p className="italic text-gray-300 -mt-4">{author}</p>
+        <p className="italic text-gray-300 -mt-4">{book.author}</p>
 
         <div className="flex flex-col gap-1">
           <p className="text-sm text-gray-300">No ratings from Lorehaven yet</p>
@@ -52,14 +43,14 @@ export default function BookInfo({ book }: BookInfoProps) {
         </div>
 
         <p className="text-sm text-gray-300">
-          {book.pages && `${book.pages} pages`}
-          {book.pages && book.release_year && " • "}
-          {book.release_year && `Published ${book.release_year}`}
+          {book.pageCount && `${book.pageCount} pages`}
+          {book.pageCount && book.publishedYear && " • "}
+          {book.publishedYear && `Published ${book.publishedYear}`}
         </p>
 
         <Divider />
 
-        <GenreChips genres={genres.slice(0, 4)} />
+        <GenreChips genres={book.categories?.slice(0, 4) ?? []} />
 
         <div className="mt-4">
           <h2 className="text-xs text-beige tracking-widest uppercase mb-4">

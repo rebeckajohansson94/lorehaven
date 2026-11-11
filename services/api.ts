@@ -1,6 +1,5 @@
 import type { Book } from "@/types/book";
 import type { Subgenre } from "@/lib/subgenres";
-
 import {
   browseHardcoverGenre,
   isUsableBook,
@@ -8,7 +7,7 @@ import {
   type HardcoverBook,
 } from "@/services/hardcover-search";
 
-// converts Hardcover's result into Lorehaven's own Book type, so the rest of the app can use the same field names everywhere.
+// converts Hardcovers result into Lorehavens own Book type, so the rest of the app can use the same field names everywhere.
 export function normalizeBook(raw: HardcoverBook): Book {
   return {
     id: raw.id,

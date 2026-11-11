@@ -40,6 +40,9 @@ export default function SearchSection({
         <Button onClick={() => searchByText(searchText)}>Search</Button>
       </div>
 
+      <p className="text-sm text-gray-400">
+        Or browse the most-read books in each subgenre
+      </p>
       <div className="flex flex-wrap justify-center gap-3">
         {/* creates one button for each subgenre and handles its selected state. */}
         {subgenres.map((subgenre) => {

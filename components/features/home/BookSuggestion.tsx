@@ -3,17 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
-import { useNextObsession } from "@/hooks/useNextObsession";
+import { useBookSuggestion } from "@/hooks/useBookSuggestion";
 
 export default function BookSuggestion() {
-  const { book, isLoading, error, getNewBook } = useNextObsession();
+  const { book, isLoading, error, getNewBook } = useBookSuggestion();
 
   // shows a loading message while the first book suggestion is being fetched.
   if (isLoading && !book) {
     return (
       <section className="w-screen relative left-1/2 ml-[-50vw] bg-burgundy text-cream">
         <div className="max-w-6xl mx-auto px-6 py-20">
-          <p>Choosing your next obsession...</p>
+          <p>Choosing a book for you...</p>
         </div>
       </section>
     );
@@ -34,7 +34,6 @@ export default function BookSuggestion() {
   if (!book) {
     return null;
   }
-  const description = book.description ?? "";
   return (
     <section className="w-screen relative left-1/2 ml-[-50vw] bg-burgundy text-cream">
       <div className="max-w-6xl mx-auto px-6 flex items-center gap-20 py-24">
@@ -45,7 +44,7 @@ export default function BookSuggestion() {
               The archive has chosen for you
             </p>
 
-            <h2 className="text-4xl text-gold">Your next obsession</h2>
+            <h2 className="text-4xl text-gold">Lorehaven suggests</h2>
           </div>
 
           {/* the chosen book's title and author, the title links to the book page */}
@@ -56,21 +55,19 @@ export default function BookSuggestion() {
             >
               {book.title}
             </Link>
-            <p className="text-beige">
-              {book.author_names?.[0] ?? "Unknown author"}
-            </p>
+            <p className="text-beige">{book.author}</p>
           </div>
 
           <p className="text-cream/90 italic">
             &quot;
-            {description.length > 450
-              ? `${description.slice(0, 450).trim()}...`
-              : description}
+            {book.description.length > 450
+              ? `${book.description.slice(0, 450).trim()}...`
+              : book.description}
             &quot;
           </p>
 
           <div className="flex flex-wrap gap-3">
-            {book.genres?.slice(0, 4).map((genre) => (
+            {book.categories?.slice(0, 4).map((genre) => (
               <span
                 key={genre}
                 className="px-4 py-2 border border-gold/50 text-cream text-sm"
@@ -98,9 +95,9 @@ export default function BookSuggestion() {
             href={`/book/${book.id}`}
             className="group block w-full aspect-2/3 rounded-t-full overflow-hidden bg-night border border-gold/50"
           >
-            {book.image?.url && (
+            {book.coverUrl && (
               <img
-                src={book.image.url}
+                src={book.coverUrl}
                 alt={book.title}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />

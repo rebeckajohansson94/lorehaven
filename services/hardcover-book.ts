@@ -2,45 +2,18 @@
 
 import { fetchFromHardcover } from "@/services/hardcover-client";
 import {
+  booksQueryFields,
   browseHardcoverGenre,
+  convertBooksQueryBook,
   isUsableBook,
+  type HardcoverBooksQueryData,
 } from "@/services/hardcover-search";
 import { normalizeBook } from "@/services/api";
 import { subgenres } from "@/lib/subgenres";
 import type { Book } from "@/types/book";
 
-// describes a single book returned from Hardcover's books query. this response has a different shape than the search response.
-export type HardcoverBookDetail = {
-  id: string;
-  title: string;
-  description?: string;
-  rating?: number;
-  release_year?: number;
-  pages?: number;
-  cached_tags?: {
-    Genre?: {
-      tag: string;
-    }[];
-  };
-  contributions?: {
-    author?: {
-      name?: string;
-    };
-  }[];
-  image?: {
-    url?: string;
-  };
-};
-
-// describes the part of Hardcover's response that contains books.
-type HardcoverBookData = {
-  books?: HardcoverBookDetail[];
-};
-
-// fetches one specific book from Hardcover using its id.
-export async function getBookById(
-  id: string,
-): Promise<HardcoverBookDetail | null> {
+// fetches one specific book from Hardcover using its id and converts it to Lorehaven's Book type.
+export async function getBookById(id: string): Promise<Book | null> {
   const bookId = Number(id);
 
   // makes sure the id is a valid number before adding it to the GraphQL query.
@@ -51,39 +24,29 @@ export async function getBookById(
   const query = `
     {
       books(where: { id: { _eq: ${bookId} } }) {
-        id
-        title
-        description
-        rating
-        release_year
-        pages
-        cached_tags
-        contributions {
-          author {
-            name
-          }
-        }
-        image {
-          url
-        }
+        ${booksQueryFields}
       }
     }
   `;
 
-  const data = await fetchFromHardcover<HardcoverBookData>(query);
+  const data = await fetchFromHardcover<HardcoverBooksQueryData>(query);
 
-  // Hardcover returns an array even when searching by one specific id, so the first matching book is returned.
-  const book = data.data?.books?.[0] ?? null;
+  // Hardcover returns an array even when searching by one specific id, so the first matching book is used.
+  const rawBook = data.data?.books?.[0];
 
-  return book;
+  // stops here if no book was found.
+  if (!rawBook) {
+    return null;
+  }
+
+  // converts the book in two steps: first to the shared Hardcover structure, then to Lorehaven's own Book type.
+  return normalizeBook(convertBooksQueryBook(rawBook));
 }
 
 // gets a small selection of books that share a genre with the current book.
-export async function getSimilarBooks(
-  book: HardcoverBookDetail,
-): Promise<Book[]> {
+export async function getSimilarBooks(book: Book): Promise<Book[]> {
   // gets the genre names from the current book.
-  const genres = book.cached_tags?.Genre?.map((genre) => genre.tag) ?? [];
+  const genres = book.categories ?? [];
 
   // looks for one of Lorehaven's genres among the book's Hardcover genres. if none match, the first genre returned by Hardcover is used instead.
   const selectedGenre =

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { Subgenre } from "@/lib/subgenres";
 import type { Book } from "@/types/book";
 
@@ -17,10 +17,7 @@ export function useSearch() {
   // controls how many books are currently visible.
   const [visibleCount, setVisibleCount] = useState(booksPerPage);
 
-  // stores already fetched subgenre results while the page is open. useRef keeps the data between renders without causing extra renders.
-  const subgenreCache = useRef<Record<string, Book[]>>({});
-
-  // handles a text search by sending the user's search text to Lorehaven's search API route and storing the returned books.
+  // handles a text search by sending the users search text to Lorehavens search API route and storing the returned books.
   async function searchByText(text: string) {
     setIsLoading(true);
     setError(null);
@@ -55,25 +52,14 @@ export function useSearch() {
     }
   }
 
-  // handles subgenre browsing and first checks if the books have already been fetched before making another API request.
+  // handles subgenre browsing by fetching the most-read books in the selected subgenre.
   async function selectSubgenre(subgenre: Subgenre) {
+    setIsLoading(true);
     setError(null);
     setSearchText("");
     setSelectedSubgenre(subgenre);
     // starts from the first page again when a new subgenre is selected.
     setVisibleCount(booksPerPage);
-
-    // looks for previously fetched books using the subgenre label as the key.
-    const cachedBooks = subgenreCache.current[subgenre.label];
-
-    if (cachedBooks) {
-      // reuses the cached books instead of calling the API again. the books keep the same shuffled order while the page is open.
-      setIsLoading(false);
-      setResults(cachedBooks);
-      return;
-    }
-
-    setIsLoading(true);
 
     try {
       // sends the selected subgenre label to the subgenre API route.
@@ -87,15 +73,9 @@ export function useSearch() {
         throw new Error("Subgenre search failed");
       }
 
+      // the books are already sorted by Hardcover, with the most-read books first.
       const books: Book[] = await res.json();
-
-      // shuffles the fetched books once so the most popular books are not always displayed in exactly the same order.
-      const shuffledBooks = [...books].sort(() => Math.random() - 0.5);
-
-      // saves the shuffled books in the cache. if the same subgenre is selected again, the cached order is reused instead of shuffling again or making another API request.
-      subgenreCache.current[subgenre.label] = shuffledBooks;
-
-      setResults(shuffledBooks);
+      setResults(books);
     } catch (err) {
       console.error(err);
 
@@ -105,6 +85,7 @@ export function useSearch() {
 
       setResults([]);
     } finally {
+      // stops the loading state whether the request succeeds or fails.
       setIsLoading(false);
     }
   }
@@ -114,7 +95,7 @@ export function useSearch() {
     setVisibleCount((prev) => prev + booksPerPage);
   }
 
-  // resets the search and removes the visible results and selected subgenre. the subgenre cache is kept so already fetched books can still be reused.
+  // resets the search and removes the visible results and selected subgenre.
   function clearResults() {
     setSearchText("");
     setSelectedSubgenre(null);

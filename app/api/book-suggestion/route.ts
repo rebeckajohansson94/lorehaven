@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { getNextObsession } from "@/services/next-obsession";
+import { getBookSuggestion } from "@/services/book-suggestion";
 
-// handles GET requests to /api/next-obsession. asks getNextObsession() for one random book suggestion and sends it back to the frontend.
+// handles GET requests to /api/book-suggestion. asks getBookSuggestion() for one random book suggestion and sends it back to the frontend.
 export async function GET() {
   try {
     // gets one random book suggestion through the service layer.
-    const book = await getNextObsession();
+    const book = await getBookSuggestion();
 
     // returns a 404 response if no usable book could be found.
     if (!book) {
