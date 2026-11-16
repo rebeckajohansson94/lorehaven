@@ -12,7 +12,7 @@ export default function BookSuggestion() {
   if (isLoading && !book) {
     return (
       <section className="w-screen relative left-1/2 ml-[-50vw] bg-burgundy text-cream">
-        <div className="max-w-6xl mx-auto px-6 py-20">
+        <div className="max-w-7xl mx-auto px-6 py-20">
           <p>Choosing a book for you...</p>
         </div>
       </section>
@@ -23,7 +23,7 @@ export default function BookSuggestion() {
   if (error && !book) {
     return (
       <section className="w-screen relative left-1/2 ml-[-50vw] bg-burgundy text-cream">
-        <div className="max-w-6xl mx-auto px-6 py-20">
+        <div className="max-w-7xl mx-auto px-6 py-20">
           <p>{error}</p>
         </div>
       </section>
@@ -35,8 +35,28 @@ export default function BookSuggestion() {
     return null;
   }
   return (
-    <section className="w-screen relative left-1/2 ml-[-50vw] bg-burgundy text-cream">
-      <div className="max-w-6xl mx-auto px-6 flex items-center gap-20 py-24">
+    // overflow-hidden cuts off the large flowers at the edges of the section.
+    <section className="w-screen relative left-1/2 ml-[-50vw] overflow-hidden bg-burgundy text-cream">
+      {/* large dimmed flowers growing in from the edges of the section. */}
+      <Image
+        src="/images/flowers/ranunculus.webp"
+        alt=""
+        aria-hidden="true"
+        width={800}
+        height={734}
+        className="absolute w-md h-auto -left-40 -top-36 rotate-160 brightness-40 pointer-events-none"
+      />
+      <Image
+        src="/images/flowers/peony.webp"
+        alt=""
+        aria-hidden="true"
+        width={764}
+        height={800}
+        className="absolute w-152 h-auto -right-16 -bottom-48 -scale-x-100 -rotate-12 brightness-40 pointer-events-none"
+      />
+
+      {/* relative and z-10 keep the content above the flowers. */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 flex items-center gap-20 py-24">
         <div className="flex-1 flex flex-col gap-6">
           {/* eyebrow and heading grouped so they sit closer together */}
           <div className="flex flex-col gap-2">
@@ -44,21 +64,22 @@ export default function BookSuggestion() {
               The archive has chosen for you
             </p>
 
-            <h2 className="text-4xl text-gold">Lorehaven suggests</h2>
+            <h2 className="text-5xl text-gold">Lorehaven suggests</h2>
           </div>
 
           {/* the chosen book's title and author, the title links to the book page */}
           <div>
             <Link
               href={`/book/${book.id}`}
-              className="text-2xl font-medium hover:text-gold transition-colors duration-300"
+              className="text-3xl font-medium hover:text-gold transition-colors duration-300"
             >
               {book.title}
             </Link>
             <p className="text-beige">{book.author}</p>
           </div>
 
-          <p className="text-cream/90 italic">
+          {/* max-w-2xl keeps the lines from getting too long to read comfortably */}
+          <p className="text-cream/90 italic max-w-2xl">
             &quot;
             {book.description.length > 450
               ? `${book.description.slice(0, 450).trim()}...`
@@ -88,8 +109,8 @@ export default function BookSuggestion() {
           {error && <p className="text-sm">{error}</p>}
         </div>
 
-        {/* outer frame with a thin gold line, relative so the flowers can be placed around it */}
-        <div className="relative w-80 shrink-0 p-2 border border-gold rounded-t-full">
+        {/* outer frame with a thin gold line and a soft shadow, so the book looks like it stands in front of the flowers */}
+        <div className="w-96 shrink-0 p-2 border border-gold rounded-t-full shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
           {/* the cover itself, links to the book page */}
           <Link
             href={`/book/${book.id}`}
@@ -103,32 +124,6 @@ export default function BookSuggestion() {
               />
             )}
           </Link>
-
-          {/* decorative flowers around the frame */}
-          <Image
-            src="/images/flowers/cosmos.webp"
-            alt=""
-            aria-hidden="true"
-            width={347}
-            height={304}
-            className="absolute w-24 h-auto -right-8 top-12 rotate-12 drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] pointer-events-none"
-          />
-          <Image
-            src="/images/flowers/ranunculus.webp"
-            alt=""
-            aria-hidden="true"
-            width={800}
-            height={734}
-            className="absolute w-36 h-auto -left-24 -bottom-14 brightness-90 drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] pointer-events-none"
-          />
-          <Image
-            src="/images/flowers/peony.webp"
-            alt=""
-            aria-hidden="true"
-            width={764}
-            height={800}
-            className="absolute w-20 h-auto -right-12 -bottom-8 -scale-x-100 brightness-90 drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] pointer-events-none"
-          />
         </div>
       </div>
     </section>

@@ -26,10 +26,10 @@ export default function BookCard({ book }: BookCardProps) {
       </div>
 
       <div className="text-center">
-        <p className="text-sm font-medium transition-colors duration-300 group-hover:text-gold">
+        <p className="font-medium transition-colors duration-300 group-hover:text-gold">
           {book.title}
         </p>
-        <p className="text-xs text-gray-300">{book.author}</p>
+        <p className="text-sm text-beige">{book.author}</p>
       </div>
     </Link>
   );
