@@ -2,7 +2,7 @@
 
 @theme {
   --color-ink: #000000;
-  --color-night: #12171b;
+  --color-night: #0d1114;
   --color-burgundy: #2e1217;
   --color-cream: #f5f0e8;
   --color-gold: #c9a961;
@@ -16,7 +16,7 @@
 }
 
 body {
-  background-color: var(--color-ink);
+  background-color: var(--color-night);
   color: var(--color-cream);
   overflow-x: hidden;
 }

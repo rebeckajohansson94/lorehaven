@@ -37,6 +37,10 @@ export default function BookSuggestion() {
   return (
     // overflow-hidden cuts off the large flowers at the edges of the section.
     <section className="w-screen relative left-1/2 ml-[-50vw] overflow-hidden bg-burgundy text-cream">
+      {/* thin gold lines at the top and bottom that fade out towards the sides. */}
+      <div className="absolute inset-x-0 top-0 h-px z-20 bg-linear-to-r from-transparent via-gold/50 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px z-20 bg-linear-to-r from-transparent via-gold/50 to-transparent" />
+
       {/* large dimmed flowers growing in from the edges of the section. */}
       <Image
         src="/images/flowers/ranunculus.webp"
@@ -110,7 +114,7 @@ export default function BookSuggestion() {
         </div>
 
         {/* outer frame with a thin gold line and a soft shadow, so the book looks like it stands in front of the flowers */}
-        <div className="w-96 shrink-0 p-2 border border-gold rounded-t-full shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
+        <div className="w-86 shrink-0 p-2 border border-gold rounded-t-full shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
           {/* the cover itself, links to the book page */}
           <Link
             href={`/book/${book.id}`}

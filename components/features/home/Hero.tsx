@@ -18,8 +18,8 @@ export default function Hero() {
       {/* dark layer that dims the moonlight a little so the text is easier to read */}
       <div className="absolute inset-0 bg-ink/30 -z-10" />
 
-      {/* fades the bottom of the image into the black page below */}
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-ink -z-10" />
+      {/* fades the bottom of the image into the night colored page below */}
+      <div className="absolute inset-x-0 bottom-0 h-64 bg-linear-to-b from-transparent to-night -z-10" />
 
       <p className="text-sm text-gold tracking-[0.35em] uppercase">
         A sanctuary for the devoted fantasy reader
