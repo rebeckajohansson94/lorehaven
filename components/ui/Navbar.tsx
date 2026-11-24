@@ -2,10 +2,14 @@
 
 import Link from "next/link";
 import { useScrolled } from "@/hooks/useScrolled";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Navbar() {
   // true when the user has scrolled down a bit, used to show the pill around the navbar
   const isScrolled = useScrolled();
+
+  // gives the navbar the signed in user and the sign in and sign out functions
+  const { user, isPending, signInWithGoogle, signOut } = useAuth();
 
   // scrolls back to the top, since a link to the page you're already on doesn't do anything by itself
   function scrollToTop() {
@@ -37,7 +41,7 @@ export default function Navbar() {
         </Link>
 
         {/* center: main nav + decorative moon */}
-        <ul className="flex items-center gap-8 text-sm tracking-wide">
+        <ul className="flex items-center gap-8 text-base tracking-wide">
           <li>
             <Link
               href="/"
@@ -56,20 +60,49 @@ export default function Navbar() {
             </div>
           </li>
 
-          <li>
-            <Link
-              href="/library"
-              className="hover:text-gold transition-colors duration-300"
-            >
-              My Library
-            </Link>
+          {/* signed in users see My Library, signed out users see Sign in. invisible while Better Auth checks the session, so the navbar doesn't flicker between the two */}
+          <li className={isPending ? "invisible" : undefined}>
+            {user ? (
+              <Link
+                href="/library"
+                className="hover:text-gold transition-colors duration-300"
+              >
+                My Library
+              </Link>
+            ) : (
+              <button
+                onClick={signInWithGoogle}
+                className="cursor-pointer text-gold hover:text-cream transition-colors duration-300"
+              >
+                Sign in
+              </button>
+            )}
           </li>
         </ul>
 
-        {/* right: auth area, sign in for now, will swap to an avatar circle once Better Auth is in place */}
-        <button className="cursor-pointer text-sm tracking-wide text-gold hover:text-cream transition-colors duration-300">
-          Sign in
-        </button>
+        {/* right: the user's Google profile picture and sign out when signed in. stays empty when signed out, but is still there so the center links stay in the middle */}
+        <div className="flex items-center gap-4">
+          {user && (
+            <>
+              {user.image && (
+                // no-referrer is needed because Google sometimes blocks profile pictures that are loaded from other websites
+                <img
+                  src={user.image}
+                  alt={user.name}
+                  referrerPolicy="no-referrer"
+                  className="w-9 h-9 rounded-full border border-gold/50 object-cover"
+                />
+              )}
+
+              <button
+                onClick={signOut}
+                className="cursor-pointer text-base tracking-wide text-gold hover:text-cream transition-colors duration-300"
+              >
+                Sign out
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </nav>
   );
