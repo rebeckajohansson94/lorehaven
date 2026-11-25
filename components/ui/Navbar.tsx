@@ -23,9 +23,9 @@ export default function Navbar() {
         isScrolled ? "pt-4 px-4" : "pt-0 px-0"
       }`}
     >
-      {/* the padding changes together with the nav's padding, so the links stay in the same place when the pill appears */}
+      {/* the padding changes together with the nav's padding, so the links stay in the same place when the pill appears. three equal columns keep the center links in the middle of the screen, no matter how wide the left and right sides are */}
       <div
-        className={`flex items-center justify-between w-full border transition-all duration-500 ${
+        className={`grid grid-cols-3 items-center w-full border transition-all duration-500 ${
           isScrolled
             ? "px-4 py-2 rounded-full bg-night/70 backdrop-blur-md border-gold/20 shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
             : "px-8 py-6 border-transparent"
@@ -35,14 +35,14 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={scrollToTop}
-          className="font-display italic font-medium text-3xl text-gold drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+          className="justify-self-start font-display italic font-medium text-3xl text-gold drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
         >
           Lorehaven
         </Link>
 
-        {/* center: main nav + decorative moon */}
-        <ul className="flex items-center gap-8 text-base tracking-wide">
-          <li>
+        {/* center: main nav + decorative moon. the two link columns are always equally wide, so the moon stays in the middle even when Sign in changes to My Library */}
+        <ul className="justify-self-center grid grid-cols-[1fr_auto_1fr] items-center gap-8 text-base tracking-wide">
+          <li className="justify-self-end">
             <Link
               href="/"
               onClick={scrollToTop}
@@ -61,7 +61,7 @@ export default function Navbar() {
           </li>
 
           {/* signed in users see My Library, signed out users see Sign in. invisible while Better Auth checks the session, so the navbar doesn't flicker between the two */}
-          <li className={isPending ? "invisible" : undefined}>
+          <li className={`justify-self-start ${isPending ? "invisible" : ""}`}>
             {user ? (
               <Link
                 href="/library"
@@ -80,8 +80,8 @@ export default function Navbar() {
           </li>
         </ul>
 
-        {/* right: the user's Google profile picture and sign out when signed in. stays empty when signed out, but is still there so the center links stay in the middle */}
-        <div className="flex items-center gap-4">
+        {/* right: the user's Google profile picture and sign out when signed in. stays empty when signed out, but is still needed as the third column */}
+        <div className="justify-self-end flex items-center gap-4">
           {user && (
             <>
               {user.image && (
