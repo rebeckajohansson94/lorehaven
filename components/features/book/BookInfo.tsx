@@ -1,13 +1,16 @@
-import Button from "@/components/ui/Button";
 import Divider from "@/components/ui/Divider";
 import GenreChips from "./GenreChips";
+import ShelfButtons from "./ShelfButtons";
 import type { Book } from "@/types/book";
+import type { ShelfStatus } from "@/types/library";
 
 type BookInfoProps = {
   book: Book;
+  // which shelf the book is on for the signed in user, or null if it is not saved.
+  shelfStatus: ShelfStatus | null;
 };
 
-export default function BookInfo({ book }: BookInfoProps) {
+export default function BookInfo({ book, shelfStatus }: BookInfoProps) {
   return (
     <section className="flex gap-12 py-16">
       <div className="w-64 shrink-0 flex flex-col gap-4">
@@ -21,10 +24,8 @@ export default function BookInfo({ book }: BookInfoProps) {
           )}
         </div>
 
-        <div className="flex flex-col gap-3">
-          <Button variant="filled">Add to TBR</Button>
-          <Button variant="outline">Set as currently reading</Button>
-        </div>
+        {/* the shelf buttons are a client component, since they need the browser to react to clicks */}
+        <ShelfButtons book={book} shelfStatus={shelfStatus} />
       </div>
 
       <div className="flex flex-col gap-6">

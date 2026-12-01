@@ -1,7 +1,7 @@
 // handles all CRUD for the user's shelves in My Library: getting, saving, moving and removing books. this is the only file that sends queries to the library_book table in MySQL.
 
 import { db } from "@/lib/db";
-import type { LibraryBook } from "@/types/library";
+import type { LibraryBook, ShelfStatus } from "@/types/library";
 
 // gets all books on the user's shelves, newest first. AS renames the columns so they match the LibraryBook type.
 export async function getLibraryBooks(userId: string): Promise<LibraryBook[]> {
@@ -47,4 +47,22 @@ export async function removeLibraryBook(
      WHERE user_id = ? AND book_id = ?`,
     [userId, bookId],
   );
+}
+
+// gets which shelf one specific book is on for the user, or null if the user has not saved the book.
+export async function getLibraryBookStatus(
+  userId: string,
+  bookId: string,
+): Promise<ShelfStatus | null> {
+  const [rows] = await db.query(
+    `SELECT status
+     FROM library_book
+     WHERE user_id = ? AND book_id = ?`,
+    [userId, bookId],
+  );
+
+  // the query returns a list, but there can only be one row per user and book because of one_book_per_user.
+  const books = rows as { status: ShelfStatus }[];
+
+  return books[0]?.status ?? null;
 }

@@ -4,12 +4,15 @@ import { useState } from "react";
 import type { Book } from "@/types/book";
 import type { ShelfStatus } from "@/types/library";
 
-export function useLibrary() {
+// initialStatus is the shelf the book is already on when the page loads, so the buttons show the right state from the start.
+export function useLibrary(initialStatus: ShelfStatus | null = null) {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // the shelf the book was just saved on, so the buttons can show it. null until the user has saved the book.
-  const [savedStatus, setSavedStatus] = useState<ShelfStatus | null>(null);
+  // the shelf the book is on, so the buttons can show it. starts with the status from the database and changes when the user saves the book.
+  const [savedStatus, setSavedStatus] = useState<ShelfStatus | null>(
+    initialStatus,
+  );
 
   // sends the book to Lorehaven's library route, which saves it on the chosen shelf for the signed in user.
   async function saveToShelf(book: Book, status: ShelfStatus) {
