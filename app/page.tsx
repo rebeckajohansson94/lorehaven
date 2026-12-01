@@ -21,9 +21,9 @@ export default async function Home() {
   return (
     <main>
       <Hero />
-      <BookSearch />
       {/* only shown to signed in users, since it shows their own books */}
       {session && <CurrentlyReading books={readingBooks} />}
+      <BookSearch />
       <BookSuggestion />
     </main>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Button from "@/components/ui/Button";
 import { subgenres } from "@/lib/subgenres";
 import type { Subgenre } from "@/lib/subgenres";
@@ -56,16 +57,16 @@ export default function SearchSection({
         <span className="flex-1 h-px bg-gold/30" />
       </div>
 
-      <div className="flex w-full max-w-xl gap-3">
-        {/* creates one button for each subgenre and handles its selected state. */}
+      <div className="grid grid-cols-2 md:grid-cols-4 w-full max-w-3xl gap-4">
+        {/* creates one arch shaped card for each subgenre. clicking a selected card again clears the results. */}
         {subgenres.map((subgenre) => {
           const isSelected = selectedSubgenre?.label === subgenre.label;
 
           return (
-            <Button
+            <button
               key={subgenre.label}
-              variant={isSelected ? "filled" : "outline"}
-              className="flex-1 px-2!"
+              type="button"
+              aria-pressed={isSelected}
               onClick={() => {
                 if (isSelected) {
                   clearResults();
@@ -73,9 +74,28 @@ export default function SearchSection({
                   selectSubgenre(subgenre);
                 }
               }}
+              className={`group flex flex-col items-center gap-3 px-4 pt-10 pb-5 rounded-t-full border cursor-pointer transition-colors duration-300 ${
+                isSelected
+                  ? "border-gold bg-gold/10"
+                  : "border-gold/30 hover:border-gold"
+              }`}
             >
-              {subgenre.label}
-            </Button>
+              {/* the filter softens the rose so it matches the app's colors. it fades away on hover and when the card is selected. */}
+              <Image
+                src={subgenre.image}
+                alt=""
+                width={160}
+                height={160}
+                className={`transition duration-500 ${
+                  isSelected
+                    ? ""
+                    : "saturate-[.6] brightness-[.85] sepia-[.15] group-hover:saturate-100 group-hover:brightness-100 group-hover:sepia-0"
+                }`}
+              />
+              <span className="font-display italic text-xl text-gold">
+                {subgenre.label}
+              </span>
+            </button>
           );
         })}
       </div>

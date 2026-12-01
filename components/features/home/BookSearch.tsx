@@ -12,6 +12,11 @@ export default function BookSearch() {
     <>
       <SearchSection {...search} />
       <SearchResults
+        heading={
+          search.selectedSubgenre
+            ? `Most-read in ${search.selectedSubgenre.label}`
+            : "Search results"
+        }
         results={search.visibleResults}
         hasMore={search.hasMore}
         onLoadMore={search.loadMore}
