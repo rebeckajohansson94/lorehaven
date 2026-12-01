@@ -20,7 +20,7 @@ const placeholderReviews = [
 
 export default function ReviewSection() {
   return (
-    <section className="py-8 my-8">
+    <section id="reviews" className="py-8 my-8 scroll-mt-28">
       <p className="text-sm italic text-gold mb-3">What readers think</p>
       <h2 className="text-3xl mb-6">Ratings & Reviews</h2>
 

@@ -1,6 +1,10 @@
 import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 export function useAuth() {
+  // used to ask the server to load the page again after signing out.
+  const router = useRouter();
+
   // gets the current session from Better Auth. session is null when no one is signed in, and isPending is true while Better Auth is still checking.
   const { data: session, isPending } = authClient.useSession();
 
@@ -12,9 +16,10 @@ export function useAuth() {
     });
   }
 
-  // signs the user out. the session becomes null, so everything that uses useAuth updates by itself.
+  // signs the user out and asks the server to load the page again, so content that is only for signed in users disappears right away.
   async function signOut() {
     await authClient.signOut();
+    router.refresh();
   }
 
   return {

@@ -1,10 +1,10 @@
 "use client";
 
 import BookCard from "@/components/ui/BookCard";
-import type { Book } from "@/types/book";
+import type { LibraryBook } from "@/types/library";
 
 type ShelfBookCardProps = {
-  book: Book;
+  book: LibraryBook;
   onRemove?: () => void;
   children?: React.ReactNode; // optional content below the card, for example: a "write a review" link
 };
@@ -26,7 +26,15 @@ export default function ShelfBookCard({
           </button>
         )}
 
-        <BookCard book={book} />
+        {/* books from the shelves have bookId instead of id, so it is passed on as id for the link to the book page */}
+        <BookCard
+          book={{
+            id: book.bookId,
+            title: book.title,
+            author: book.author,
+            coverUrl: book.coverUrl,
+          }}
+        />
       </div>
 
       {children}

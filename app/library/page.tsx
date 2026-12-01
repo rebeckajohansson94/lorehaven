@@ -7,6 +7,7 @@ import ReadShelf from "@/components/features/library/ReadShelf";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getLibraryBooks } from "@/services/library";
 
 // async because the page waits for Better Auth to check the session before anything is shown.
 export default async function LibraryPage() {
@@ -20,14 +21,22 @@ export default async function LibraryPage() {
     redirect("/");
   }
 
+  // gets all books on the user's shelves from the database, newest first.
+  const books = await getLibraryBooks(session.user.id);
+
+  // splits the books into the three shelves using their status.
+  const readingBooks = books.filter((book) => book.status === "reading");
+  const tbrBooks = books.filter((book) => book.status === "tbr");
+  const readBooks = books.filter((book) => book.status === "read");
+
   return (
     <main>
       <HeroLibrary />
-      <CurrentlyReading />
+      <CurrentlyReading books={readingBooks} />
       <Divider />
-      <TBRShelf />
+      <TBRShelf books={tbrBooks} />
       <Divider />
-      <ReadShelf />
+      <ReadShelf books={readBooks} />
       <Divider />
       <MyReviews />
     </main>

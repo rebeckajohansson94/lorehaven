@@ -13,8 +13,13 @@ type ShelfButtonsProps = {
 
 // the buttons that save a book on the user's shelves. a separate client component, since buttons need the browser while the rest of the book page is rendered on the server.
 export default function ShelfButtons({ book, shelfStatus }: ShelfButtonsProps) {
-  const { user, signInWithGoogle } = useAuth();
+  const { user, isPending, signInWithGoogle } = useAuth();
   const { isSaving, error, savedStatus, saveToShelf } = useLibrary(shelfStatus);
+
+  // shows nothing while Better Auth is still checking the session, so the buttons don't flicker between "Sign in" and the shelf buttons.
+  if (isPending) {
+    return null;
+  }
 
   // books are saved per user, so signed out users are asked to sign in first.
   if (!user) {

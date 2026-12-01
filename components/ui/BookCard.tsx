@@ -1,10 +1,14 @@
 import Link from "next/link";
-import type { Book } from "@/types/book";
 
 type BookCardProps = {
-  book: Book;
+  // only the fields the card shows, so both books from Hardcover and books from the shelves can use it.
+  book: {
+    id: string;
+    title: string;
+    author: string;
+    coverUrl?: string;
+  };
 };
-
 export default function BookCard({ book }: BookCardProps) {
   return (
     <Link
