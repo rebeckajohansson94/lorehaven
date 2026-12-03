@@ -8,6 +8,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLibraryBooks } from "@/services/library";
+import { getUserReviews } from "@/services/review";
 
 // async because the page waits for Better Auth to check the session before anything is shown.
 export default async function LibraryPage() {
@@ -29,6 +30,9 @@ export default async function LibraryPage() {
   const tbrBooks = books.filter((book) => book.status === "tbr");
   const readBooks = books.filter((book) => book.status === "read");
 
+  // gets all reviews the user has written, newest first.
+  const reviews = await getUserReviews(session.user.id);
+
   return (
     <main>
       <HeroLibrary />
@@ -38,7 +42,7 @@ export default async function LibraryPage() {
       <Divider />
       <ReadShelf books={readBooks} />
       <Divider />
-      <MyReviews />
+      <MyReviews reviews={reviews} />
     </main>
   );
 }

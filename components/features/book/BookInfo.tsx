@@ -6,11 +6,16 @@ import type { ShelfStatus } from "@/types/library";
 
 type BookInfoProps = {
   book: Book;
-  // which shelf the book is on for the signed in user, or null if it is not saved.
   shelfStatus: ShelfStatus | null;
+  // Lorehaven's own average rating, or null if nobody has reviewed the book yet.
+  averageRating: number | null;
 };
 
-export default function BookInfo({ book, shelfStatus }: BookInfoProps) {
+export default function BookInfo({
+  book,
+  shelfStatus,
+  averageRating,
+}: BookInfoProps) {
   return (
     <section className="flex gap-12 py-16">
       <div className="w-64 shrink-0 flex flex-col gap-4">
@@ -34,7 +39,11 @@ export default function BookInfo({ book, shelfStatus }: BookInfoProps) {
         <p className="italic text-gray-300 -mt-4">{book.author}</p>
 
         <div className="flex flex-col gap-1">
-          <p className="text-sm text-gray-300">No ratings from Lorehaven yet</p>
+          <p className="text-sm text-gray-300">
+            {averageRating !== null
+              ? `Lorehaven: ${averageRating} ★`
+              : "No ratings from Lorehaven yet"}
+          </p>
 
           {book.rating && (
             <p className="text-xs text-gray-300">

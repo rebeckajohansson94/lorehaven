@@ -4,6 +4,11 @@ import ReviewSection from "@/components/features/book/ReviewSection";
 import Divider from "@/components/ui/Divider";
 import { getBookById, getSimilarBooks } from "@/services/hardcover-book";
 import { getLibraryBookStatus } from "@/services/library";
+import {
+  getAverageRating,
+  getBookReviews,
+  getUserReview,
+} from "@/services/review";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 
@@ -31,13 +36,34 @@ export default async function BookPage({ params }: BookPageProps) {
     ? await getLibraryBookStatus(session.user.id, book.id)
     : null;
 
+  // gets all reviews and Lorehaven's average rating for this book. everyone can see these, signed in or not.
+  const reviews = await getBookReviews(book.id);
+  const averageRating = await getAverageRating(book.id);
+
+  // gets the signed in user's own review, so the modal can be filled in when editing. signed out users have no review.
+  const userReview = session
+    ? await getUserReview(session.user.id, book.id)
+    : null;
+
   return (
     <div>
-      <BookInfo book={book} shelfStatus={shelfStatus} />
+      <BookInfo
+        book={book}
+        shelfStatus={shelfStatus}
+        averageRating={averageRating}
+      />
       <Divider />
       <SimilarBooks books={similarBooks} />
       <Divider />
-      <ReviewSection />
+      <ReviewSection
+        bookId={book.id}
+        title={book.title}
+        author={book.author}
+        reviews={reviews}
+        averageRating={averageRating}
+        userReview={userReview}
+        isSignedIn={session !== null}
+      />
     </div>
   );
 }
