@@ -1,21 +1,18 @@
 import CurrentlyReading from "@/components/features/library/CurrentlyReading";
 import TBRShelf from "@/components/features/library/TBRShelf";
+import ReadShelf from "@/components/features/library/ReadShelf";
 import MyReviews from "@/components/features/library/MyReviews";
 import HeroLibrary from "@/components/features/library/HeroLibrary";
 import Divider from "@/components/ui/Divider";
-import ReadShelf from "@/components/features/library/ReadShelf";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getSession } from "@/lib/session";
 import { getLibraryBooks } from "@/services/library";
 import { getUserReviews } from "@/services/review";
 
 // async because the page waits for Better Auth to check the session before anything is shown.
 export default async function LibraryPage() {
-  // checks on the server if someone is signed in. the cookie with the session is sent along with the request headers.
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  // checks on the server if someone is signed in.
+  const session = await getSession();
 
   // sends signed out users back to the home page, since My Library only shows the signed in user's own books.
   if (!session) {
@@ -33,8 +30,9 @@ export default async function LibraryPage() {
   // gets all reviews the user has written, newest first.
   const reviews = await getUserReviews(session.user.id);
 
+  // a div instead of main, since layout.tsx already wraps every page in main and a page can only have one.
   return (
-    <main>
+    <div>
       <HeroLibrary />
       <CurrentlyReading books={readingBooks} />
       <Divider />
@@ -43,6 +41,6 @@ export default async function LibraryPage() {
       <ReadShelf books={readBooks} />
       <Divider />
       <MyReviews reviews={reviews} />
-    </main>
+    </div>
   );
 }

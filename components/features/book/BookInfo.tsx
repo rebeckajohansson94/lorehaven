@@ -1,3 +1,4 @@
+import { Star } from "lucide-react";
 import Divider from "@/components/ui/Divider";
 import BookCover from "@/components/ui/BookCover";
 import GenreChips from "./GenreChips";
@@ -36,23 +37,31 @@ export default function BookInfo({
         <p className="italic text-gray-300 -mt-4">{book.author}</p>
 
         <div className="flex flex-col gap-1">
-          <p className="text-sm text-gray-300">
-            {averageRating !== null
-              ? `Lorehaven: ${averageRating} ★`
-              : "No ratings from Lorehaven yet"}
+          {/* the star sits next to the number, so flex and gap keep them on one line with a small space. */}
+          <p className="flex items-center gap-1 text-sm text-gray-300">
+            {averageRating !== null ? (
+              <>
+                Lorehaven: {averageRating}
+                <Star aria-hidden className="size-3.5 text-gold fill-gold" />
+              </>
+            ) : (
+              "No ratings from Lorehaven yet"
+            )}
           </p>
 
-          {book.rating && (
-            <p className="text-xs text-gray-300">
-              Hardcover: {book.rating.toFixed(1)} ★
+          {/* ? : null instead of &&, since && would show a 0 on the page if a number is 0. */}
+          {book.rating ? (
+            <p className="flex items-center gap-1 text-xs text-gray-300">
+              Hardcover: {book.rating.toFixed(1)}
+              <Star aria-hidden className="size-3 text-gold fill-gold" />
             </p>
-          )}
+          ) : null}
         </div>
 
         <p className="text-sm text-gray-300">
-          {book.pageCount && `${book.pageCount} pages`}
-          {book.pageCount && book.publishedYear && " • "}
-          {book.publishedYear && `Published ${book.publishedYear}`}
+          {book.pageCount ? `${book.pageCount} pages` : null}
+          {book.pageCount && book.publishedYear ? " • " : null}
+          {book.publishedYear ? `Published ${book.publishedYear}` : null}
         </p>
 
         <Divider />

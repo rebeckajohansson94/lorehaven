@@ -1,3 +1,5 @@
+// gets a random book suggestion for the Book Suggestion section on the home page. the first book is fetched when the section loads, and a new one each time the user clicks "show another".
+
 import { useEffect, useState } from "react";
 import type { Book } from "@/types/book";
 
@@ -34,7 +36,7 @@ export function useBookSuggestion() {
     }
   }
 
-  // gets the first book suggestion when the component mounts.
+  // gets the first book suggestion when the component mounts. getNewBook is called through loadFirstBook on purpose, since calling it directly in the effect gives an ESLint error (react-hooks/set-state-in-effect).
   useEffect(() => {
     async function loadFirstBook() {
       await getNewBook();
