@@ -1,16 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import Button from "./Button";
-import { useShelfActions } from "@/hooks/useShelfActions";
+import Button from "@/components/ui/Button";
+import BookCover from "@/components/ui/BookCover";
+import { useLibrary } from "@/hooks/useLibrary";
 import type { LibraryBook } from "@/types/library";
 
 type CurrentlyReadingProps = {
   books: LibraryBook[];
 };
 
+// the books the user is reading right now. shown both in My Library and on the home page for signed in users.
 export default function CurrentlyReading({ books }: CurrentlyReadingProps) {
-  const { isUpdating, error, moveBook, removeBook } = useShelfActions();
+  const { isSaving, error, saveToShelf, removeBook } = useLibrary();
 
   return (
     <section className="py-16">
@@ -25,15 +27,11 @@ export default function CurrentlyReading({ books }: CurrentlyReadingProps) {
           {books.map((book) => (
             <div key={book.bookId} className="flex items-center gap-12">
               <div className="w-48 shrink-0">
-                <div className="w-full aspect-2/3 rounded-t-full overflow-hidden bg-night border-2 border-gold">
-                  {book.coverUrl && (
-                    <img
-                      src={book.coverUrl}
-                      alt={book.title}
-                      className="w-full h-full object-cover"
-                    />
-                  )}
-                </div>
+                <BookCover
+                  coverUrl={book.coverUrl}
+                  title={book.title}
+                  className="border-2 border-gold"
+                />
               </div>
 
               <div className="flex flex-col gap-3">
@@ -49,19 +47,19 @@ export default function CurrentlyReading({ books }: CurrentlyReadingProps) {
                   {/* the next step for a book being read is to finish it */}
                   <Button
                     variant="outline"
-                    onClick={() => moveBook(book, "read")}
-                    disabled={isUpdating}
+                    onClick={() => saveToShelf(book, "read")}
+                    disabled={isSaving}
                   >
                     Mark as read
                   </Button>
 
-                  <button
+                  <Button
+                    variant="text"
                     onClick={() => removeBook(book.bookId)}
-                    disabled={isUpdating}
-                    className="text-sm text-gold underline cursor-pointer disabled:opacity-50"
+                    disabled={isSaving}
                   >
                     Remove
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -69,6 +67,7 @@ export default function CurrentlyReading({ books }: CurrentlyReadingProps) {
         </div>
       ) : (
         <div className="flex flex-col items-center gap-3 text-center">
+          {/* an empty dashed arch, showing where the book will be */}
           <div className="w-48 aspect-2/3 rounded-t-full border-2 border-dashed border-gold/40 flex items-center justify-center">
             <span className="text-gold text-2xl">+</span>
           </div>

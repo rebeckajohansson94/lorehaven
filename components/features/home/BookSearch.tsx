@@ -14,7 +14,7 @@ export default function BookSearch() {
       <SearchResults
         heading={
           search.selectedSubgenre
-            ? `Most-read in ${search.selectedSubgenre.label}`
+            ? `Most-read in ${search.selectedSubgenre.name}`
             : "Search results"
         }
         results={search.visibleResults}

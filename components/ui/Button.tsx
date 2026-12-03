@@ -1,10 +1,18 @@
-// "filled" = solid gold, "outline" = just a border. className lets a page override the default gold color when needed.
+// "filled" = solid gold, "outline" = just a border, "text" = a small underlined text button. className lets a page override the default styles when needed.
 type ButtonProps = {
-  variant?: "filled" | "outline";
+  variant?: "filled" | "outline" | "text";
   children: React.ReactNode;
   onClick?: () => void;
   disabled?: boolean;
   className?: string;
+};
+
+// the styles for each variant, with a hover effect for each.
+const variantStyles = {
+  filled: "px-6 py-3 bg-gold text-night border border-gold hover:bg-gold/80",
+  outline:
+    "px-6 py-3 border border-gold text-gold hover:bg-gold hover:text-night",
+  text: "text-gold underline hover:text-cream",
 };
 
 export default function Button({
@@ -14,22 +22,13 @@ export default function Button({
   disabled,
   className = "",
 }: ButtonProps) {
-  // shared by both variants
-  const baseStyles =
-    "px-6 py-3 text-sm font-medium tracking-wide cursor-pointer transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed";
-
-  // picks styles based on variant, with a hover effect for each
-  const variantStyles =
-    variant === "filled"
-      ? "bg-gold text-night border border-gold hover:bg-gold/80"
-      : "border border-gold text-gold hover:bg-gold hover:text-night";
-
   return (
     <button
+      type="button"
       onClick={onClick}
       disabled={disabled}
-      // className comes last, and can use ! to force-override a color from variantStyles
-      className={`${baseStyles} ${variantStyles} ${className}`}
+      // the shared styles come first, then the variant, and className last so it can override.
+      className={`text-sm font-medium tracking-wide cursor-pointer transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${variantStyles[variant]} ${className}`}
     >
       {children}
     </button>

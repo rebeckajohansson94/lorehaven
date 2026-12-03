@@ -1,29 +1,25 @@
 export type Subgenre = {
-  label: string;
-  hardcoverGenre: string;
+  // the subgenre's name. shown on the card and also used as the genre tag when asking Hardcover for books.
+  name: string;
   image: string;
 };
 
-// defines the fantasy subgenres used for browsing, their matching Hardcover genre tags and the rose image shown on each card.
+// the fantasy subgenres used for browsing, each with the rose image shown on its card.
 export const subgenres: Subgenre[] = [
   {
-    label: "Romantasy",
-    hardcoverGenre: "Romantasy",
+    name: "Romantasy",
     image: "/images/subgenres/romantasy.webp",
   },
   {
-    label: "Dark Fantasy",
-    hardcoverGenre: "Dark Fantasy",
+    name: "Dark Fantasy",
     image: "/images/subgenres/dark-fantasy.webp",
   },
   {
-    label: "Epic Fantasy",
-    hardcoverGenre: "Epic Fantasy",
+    name: "Epic Fantasy",
     image: "/images/subgenres/epic-fantasy.webp",
   },
   {
-    label: "Urban Fantasy",
-    hardcoverGenre: "Urban Fantasy",
+    name: "Urban Fantasy",
     image: "/images/subgenres/urban-fantasy.webp",
   },
 ];

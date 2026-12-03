@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Button from "@/components/ui/Button";
 import StarRating from "@/components/ui/StarRating";
 import ReviewModal from "@/components/features/book/ReviewModal";
 import { useReview } from "@/hooks/useReview";
@@ -50,22 +51,20 @@ export default function MyReviews({ reviews }: MyReviewsProps) {
                   <StarRating rating={review.rating} />
                 </div>
 
-                <div className="flex gap-4 text-sm">
-                  <button
-                    type="button"
+                <div className="flex gap-4">
+                  <Button
+                    variant="text"
                     onClick={() => setEditingReview(review)}
-                    className="text-gold underline hover:text-cream transition-colors cursor-pointer"
                   >
                     Edit
-                  </button>
-                  <button
-                    type="button"
+                  </Button>
+                  <Button
+                    variant="text"
                     onClick={() => handleDelete(review)}
                     disabled={isSaving}
-                    className="text-gold underline hover:text-cream transition-colors cursor-pointer disabled:opacity-50"
                   >
                     Delete
-                  </button>
+                  </Button>
                 </div>
               </div>
 

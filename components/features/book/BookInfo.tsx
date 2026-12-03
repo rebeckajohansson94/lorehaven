@@ -1,4 +1,5 @@
 import Divider from "@/components/ui/Divider";
+import BookCover from "@/components/ui/BookCover";
 import GenreChips from "./GenreChips";
 import ShelfButtons from "./ShelfButtons";
 import type { Book } from "@/types/book";
@@ -19,15 +20,11 @@ export default function BookInfo({
   return (
     <section className="flex gap-12 py-16">
       <div className="w-64 shrink-0 flex flex-col gap-4">
-        <div className="w-full aspect-2/3 rounded-t-full overflow-hidden bg-gray-300 border-2 border-gold">
-          {book.coverUrl && (
-            <img
-              src={book.coverUrl}
-              alt={book.title}
-              className="w-full h-full object-cover"
-            />
-          )}
-        </div>
+        <BookCover
+          coverUrl={book.coverUrl}
+          title={book.title}
+          className="border-2 border-gold"
+        />
 
         {/* the shelf buttons are a client component, since they need the browser to react to clicks */}
         <ShelfButtons book={book} shelfStatus={shelfStatus} />

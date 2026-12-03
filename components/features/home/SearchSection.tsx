@@ -51,7 +51,7 @@ export default function SearchSection({
       {/* adds a thin gold line on each side of the text. */}
       <div className="flex items-center gap-4 w-full max-w-xl mt-4">
         <span className="flex-1 h-px bg-gold/30" />
-        <p className="text-sm text-beige">
+        <p className="text-beige">
           Or browse the most-read books in each subgenre
         </p>
         <span className="flex-1 h-px bg-gold/30" />
@@ -60,11 +60,11 @@ export default function SearchSection({
       <div className="grid grid-cols-2 md:grid-cols-4 w-full max-w-3xl gap-4">
         {/* creates one arch shaped card for each subgenre. clicking a selected card again clears the results. */}
         {subgenres.map((subgenre) => {
-          const isSelected = selectedSubgenre?.label === subgenre.label;
+          const isSelected = selectedSubgenre?.name === subgenre.name;
 
           return (
             <button
-              key={subgenre.label}
+              key={subgenre.name}
               type="button"
               aria-pressed={isSelected}
               onClick={() => {
@@ -93,7 +93,7 @@ export default function SearchSection({
                 }`}
               />
               <span className="font-display italic text-xl text-gold">
-                {subgenre.label}
+                {subgenre.name}
               </span>
             </button>
           );

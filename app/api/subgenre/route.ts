@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { searchBySubgenre } from "@/services/api";
+import { getGenreBooks } from "@/services/hardcover";
 import { subgenres } from "@/lib/subgenres";
 
-// handles requests to /api/subgenre when a user selects a subgenre.
+// handles GET requests to /api/subgenre when a user selects a subgenre.
 export async function GET(request: NextRequest) {
-  // gets the selected subgenre label from the url, for example ?label=Romantasy.
-  const label = request.nextUrl.searchParams.get("label");
+  // gets the selected subgenre from the url, for example ?name=Romantasy.
+  const name = request.nextUrl.searchParams.get("name");
 
-  // finds the matching subgenre and its Hardcover genre.
-  const subgenre = subgenres.find((s) => s.label === label);
+  // finds the matching subgenre, so only Lorehaven's own subgenres can be browsed.
+  const subgenre = subgenres.find((s) => s.name === name);
 
   // stops the request if the subgenre does not exist.
   if (!subgenre) {
@@ -16,10 +16,9 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    // gets popular books from the selected Hardcover genre.
-    const books = await searchBySubgenre(subgenre);
+    // gets the most-read books in the subgenre and sends them back to the frontend as json.
+    const books = await getGenreBooks(subgenre.name);
 
-    // sends the matching books back to the frontend as json.
     return NextResponse.json(books);
   } catch (err) {
     console.error(err);

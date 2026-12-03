@@ -2,7 +2,7 @@ import BookInfo from "@/components/features/book/BookInfo";
 import SimilarBooks from "@/components/features/book/SimilarBooks";
 import ReviewSection from "@/components/features/book/ReviewSection";
 import Divider from "@/components/ui/Divider";
-import { getBookById, getSimilarBooks } from "@/services/hardcover-book";
+import { getBookById, getSimilarBooks } from "@/services/hardcover";
 import { getLibraryBookStatus } from "@/services/library";
 import {
   getAverageRating,

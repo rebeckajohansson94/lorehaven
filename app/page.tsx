@@ -1,7 +1,7 @@
 import Hero from "@/components/features/home/Hero";
 import BookSuggestion from "@/components/features/home/BookSuggestion";
 import BookSearch from "@/components/features/home/BookSearch";
-import CurrentlyReading from "@/components/ui/CurrentlyReading";
+import CurrentlyReading from "@/components/features/library/CurrentlyReading";
 import { getLibraryBooks } from "@/services/library";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";

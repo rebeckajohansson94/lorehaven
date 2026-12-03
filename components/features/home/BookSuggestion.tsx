@@ -3,37 +3,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
+import BookCover from "@/components/ui/BookCover";
 import { useBookSuggestion } from "@/hooks/useBookSuggestion";
 
 export default function BookSuggestion() {
   const { book, isLoading, error, getNewBook } = useBookSuggestion();
 
-  // shows a loading message while the first book suggestion is being fetched.
-  if (isLoading && !book) {
-    return (
-      <section className="w-screen relative left-1/2 ml-[-50vw] bg-burgundy text-cream">
-        <div className="max-w-7xl mx-auto px-6 py-20">
-          <p>Choosing a book for you...</p>
-        </div>
-      </section>
-    );
-  }
-
-  // shows an error message if the first book suggestion could not be loaded.
-  if (error && !book) {
-    return (
-      <section className="w-screen relative left-1/2 ml-[-50vw] bg-burgundy text-cream">
-        <div className="max-w-7xl mx-auto px-6 py-20">
-          <p>{error}</p>
-        </div>
-      </section>
-    );
-  }
-
-  // waits until a book exists before rendering the suggestion.
+  // shown until the first book has arrived. shows the error if it could not be loaded, otherwise a loading message.
   if (!book) {
-    return null;
+    return (
+      <section className="w-screen relative left-1/2 ml-[-50vw] bg-burgundy text-cream">
+        <div className="max-w-7xl mx-auto px-6 py-20">
+          <p>{error ?? "Choosing a book for you..."}</p>
+        </div>
+      </section>
+    );
   }
+
   return (
     // overflow-hidden cuts off the large flowers at the edges of the section.
     <section className="w-screen relative left-1/2 ml-[-50vw] overflow-hidden bg-burgundy text-cream">
@@ -115,18 +101,13 @@ export default function BookSuggestion() {
 
         {/* outer frame with a thin gold line and a soft shadow, so the book looks like it stands in front of the flowers */}
         <div className="w-86 shrink-0 p-2 border border-gold rounded-t-full shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
-          {/* the cover itself, links to the book page */}
-          <Link
-            href={`/book/${book.id}`}
-            className="group block w-full aspect-2/3 rounded-t-full overflow-hidden bg-night border border-gold/50"
-          >
-            {book.coverUrl && (
-              <img
-                src={book.coverUrl}
-                alt={book.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            )}
+          {/* the cover links to the book page. group makes it zoom in on hover. */}
+          <Link href={`/book/${book.id}`} className="group block">
+            <BookCover
+              coverUrl={book.coverUrl}
+              title={book.title}
+              className="border border-gold/50"
+            />
           </Link>
         </div>
       </div>

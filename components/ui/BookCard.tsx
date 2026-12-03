@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BookCover from "@/components/ui/BookCover";
 
 type BookCardProps = {
   // only the fields the card shows, so both books from Hardcover and books from the shelves can use it.
@@ -9,24 +10,21 @@ type BookCardProps = {
     coverUrl?: string;
   };
 };
+
 export default function BookCard({ book }: BookCardProps) {
   return (
+    // group lets the cover zoom in and the title turn gold when the whole card is hovered.
     <Link
       href={`/book/${book.id}`}
       className="group flex flex-col items-center gap-2 w-full"
     >
-      {/* outer frame with a thin gold line */}
+      {/* outer frame with a thin gold line around the cover */}
       <div className="w-full p-2 border border-gold rounded-t-full">
-        {/* the cover itself, zooms in a little on hover */}
-        <div className="w-full aspect-2/3 rounded-t-full overflow-hidden bg-night border border-gold/50">
-          {book.coverUrl && (
-            <img
-              src={book.coverUrl}
-              alt={book.title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          )}
-        </div>
+        <BookCover
+          coverUrl={book.coverUrl}
+          title={book.title}
+          className="border border-gold/50"
+        />
       </div>
 
       <div className="text-center">

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import ShelfBookCard from "./ShelfBookCard";
-import { useShelfActions } from "@/hooks/useShelfActions";
+import { useLibrary } from "@/hooks/useLibrary";
 import type { LibraryBook } from "@/types/library";
 
 type ReadShelfProps = {
@@ -10,7 +10,7 @@ type ReadShelfProps = {
 };
 
 export default function ReadShelf({ books }: ReadShelfProps) {
-  const { error, removeBook } = useShelfActions();
+  const { error, removeBook } = useLibrary();
 
   return (
     <section className="py-8">

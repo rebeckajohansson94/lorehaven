@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { Star } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
 import { useReview } from "@/hooks/useReview";
 import type { Review } from "@/types/review";
-import { Star } from "lucide-react";
 
 type ReviewModalProps = {
   bookId: string;
@@ -101,21 +101,22 @@ export default function ReviewModal({
 
       {error && <p className="text-sm text-red-400 mb-4">{error}</p>}
 
-      <div className="flex justify-end gap-3">
-        <button
-          type="button"
-          onClick={onClose}
-          className="text-sm text-gold underline cursor-pointer hover:text-cream transition-colors"
-        >
+      <div className="flex items-center justify-end gap-3">
+        <Button variant="text" onClick={onClose}>
           Cancel
-        </button>
-        {/* disabled until a star is chosen, since the rating is required. */}
+        </Button>
+
+        {/* disabled until a star is chosen, since the rating is required. the text follows the heading, so editing says save changes. */}
         <Button
           variant="filled"
           onClick={handleSubmit}
           disabled={rating === 0 || isSaving}
         >
-          {isSaving ? "Saving..." : "Submit review"}
+          {isSaving
+            ? "Saving..."
+            : existingReview
+              ? "Save changes"
+              : "Submit review"}
         </Button>
       </div>
     </Modal>

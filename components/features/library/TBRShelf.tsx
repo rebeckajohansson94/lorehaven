@@ -1,7 +1,8 @@
 "use client";
 
+import Button from "@/components/ui/Button";
 import ShelfBookCard from "./ShelfBookCard";
-import { useShelfActions } from "@/hooks/useShelfActions";
+import { useLibrary } from "@/hooks/useLibrary";
 import type { LibraryBook } from "@/types/library";
 
 type TBRShelfProps = {
@@ -9,7 +10,7 @@ type TBRShelfProps = {
 };
 
 export default function TBRShelf({ books }: TBRShelfProps) {
-  const { isUpdating, error, moveBook, removeBook } = useShelfActions();
+  const { isSaving, error, saveToShelf, removeBook } = useLibrary();
 
   return (
     <section className="py-8">
@@ -27,13 +28,14 @@ export default function TBRShelf({ books }: TBRShelfProps) {
               onRemove={() => removeBook(book.bookId)}
             >
               {/* the next step for a book on the TBR is to start reading it */}
-              <button
-                onClick={() => moveBook(book, "reading")}
-                disabled={isUpdating}
-                className="text-xs text-gold underline cursor-pointer self-center disabled:opacity-50"
+              <Button
+                variant="text"
+                onClick={() => saveToShelf(book, "reading")}
+                disabled={isSaving}
+                className="self-center"
               >
                 Start reading
-              </button>
+              </Button>
             </ShelfBookCard>
           ))}
         </div>

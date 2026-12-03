@@ -17,25 +17,18 @@ export function useSearch() {
   // controls how many books are currently visible.
   const [visibleCount, setVisibleCount] = useState(booksPerPage);
 
-  // handles a text search by sending the users search text to Lorehavens search API route and storing the returned books.
-  async function searchByText(text: string) {
+  // fetches books from one of Lorehaven's API routes and stores them as results. shared by the text search and the subgenre cards, since both work the same way and only the url differs.
+  async function fetchBooks(url: string, errorMessage: string) {
     setIsLoading(true);
     setError(null);
-    setSelectedSubgenre(null);
     // starts from the first page again for every new search.
     setVisibleCount(booksPerPage);
 
     try {
-      // creates the search parameter used in the request URL.
-      const params = new URLSearchParams({
-        search: text.trim(),
-      });
-
-      // calls the server-side route that handles the Hardcover search.
-      const res = await fetch(`/api/search?${params}`);
+      const res = await fetch(url);
 
       if (!res.ok) {
-        throw new Error("Search failed");
+        throw new Error(errorMessage);
       }
 
       // converts the JSON response into books and stores them as results.
@@ -44,7 +37,7 @@ export function useSearch() {
     } catch (err) {
       console.error(err);
 
-      setError("Something went wrong while searching. Please try again.");
+      setError(errorMessage);
       setResults([]);
     } finally {
       // stops the loading state whether the request succeeds or fails.
@@ -52,42 +45,29 @@ export function useSearch() {
     }
   }
 
-  // handles subgenre browsing by fetching the most-read books in the selected subgenre.
-  async function selectSubgenre(subgenre: Subgenre) {
-    setIsLoading(true);
-    setError(null);
+  // searches by the title or author the user typed.
+  function searchByText(text: string) {
+    setSelectedSubgenre(null);
+
+    const params = new URLSearchParams({ search: text.trim() });
+
+    fetchBooks(
+      `/api/search?${params}`,
+      "Something went wrong while searching. Please try again.",
+    );
+  }
+
+  // gets the most-read books in the selected subgenre.
+  function selectSubgenre(subgenre: Subgenre) {
     setSearchText("");
     setSelectedSubgenre(subgenre);
-    // starts from the first page again when a new subgenre is selected.
-    setVisibleCount(booksPerPage);
 
-    try {
-      // sends the selected subgenre label to the subgenre API route.
-      const params = new URLSearchParams({
-        label: subgenre.label,
-      });
+    const params = new URLSearchParams({ name: subgenre.name });
 
-      const res = await fetch(`/api/subgenre?${params}`);
-
-      if (!res.ok) {
-        throw new Error("Subgenre search failed");
-      }
-
-      // the books are already sorted by Hardcover, with the most-read books first.
-      const books: Book[] = await res.json();
-      setResults(books);
-    } catch (err) {
-      console.error(err);
-
-      setError(
-        "Something went wrong while browsing this subgenre. Please try again.",
-      );
-
-      setResults([]);
-    } finally {
-      // stops the loading state whether the request succeeds or fails.
-      setIsLoading(false);
-    }
+    fetchBooks(
+      `/api/subgenre?${params}`,
+      "Something went wrong while browsing this subgenre. Please try again.",
+    );
   }
 
   // shows 10 more books when the user clicks "load more".
