@@ -1,42 +1,62 @@
-// gets a random book suggestion for the Book Suggestion section on the home page. the first book is fetched when the section loads, and a new one each time the user clicks "show another".
+// gets a random book suggestion for the home page, a new one on "show another", and adds it to the user's TBR.
 
 import { useEffect, useState } from "react";
 import type { Book } from "@/types/book";
+import { useAuth } from "@/hooks/useAuth";
+import { useLibrary } from "@/hooks/useLibrary";
 
 export function useBookSuggestion() {
   const [book, setBook] = useState<Book | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { user, signInWithGoogle } = useAuth();
+  const { isSaving, error: saveError, savedBookId, saveToShelf } = useLibrary();
+  // true when the shown book was just added. a new suggestion has another id, so it resets by itself.
+  const isAdded = book !== null && savedBookId === book.id;
 
-  // fetches a new random book suggestion from the book suggestion api route.
+  // fetches a new random book from the api route.
   async function getNewBook() {
     setIsLoading(true);
     setError(null);
 
     try {
-      // asks the server route for one random book suggestion.
       const res = await fetch("/api/book-suggestion");
 
-      // stops if the server could not return a book.
       if (!res.ok) {
         throw new Error("Failed to get book suggestion");
       }
 
-      // converts the JSON response into a book object.
       const newBook: Book = await res.json();
-
-      // saves the book so the component can display it.
       setBook(newBook);
     } catch (err) {
       console.error(err);
       setError("Something went wrong while getting a book suggestion.");
     } finally {
-      // stops the loading state whether the request succeeded or failed.
+      // runs whether it worked or not, so the loading always stops.
       setIsLoading(false);
     }
   }
 
-  // gets the first book suggestion when the component mounts. getNewBook is called through loadFirstBook on purpose, since calling it directly in the effect gives an ESLint error (react-hooks/set-state-in-effect).
+  // signed out users are asked to sign in first, signed in users get the book saved on their TBR.
+  function addToTbr() {
+    if (!user || !book) {
+      signInWithGoogle();
+      return;
+    }
+
+    // books from Hardcover use id, but the shelves use bookId, so the book is reshaped.
+    saveToShelf(
+      {
+        bookId: book.id,
+        title: book.title,
+        author: book.author,
+        coverUrl: book.coverUrl,
+      },
+      "tbr",
+    );
+  }
+
+  // fetches a book suggestion when the page loads.
   useEffect(() => {
     async function loadFirstBook() {
       await getNewBook();
@@ -50,5 +70,9 @@ export function useBookSuggestion() {
     isLoading,
     error,
     getNewBook,
+    isSaving,
+    saveError,
+    isAdded,
+    addToTbr,
   };
 }

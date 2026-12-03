@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { Pencil, Trash2 } from "lucide-react";
 import Button from "@/components/ui/Button";
+import Fireflies from "@/components/ui/Fireflies";
 import StarRating from "@/components/ui/StarRating";
 import ReviewModal from "@/components/features/book/ReviewModal";
 import { useReview } from "@/hooks/useReview";
@@ -26,36 +29,64 @@ export default function MyReviews({ reviews }: MyReviewsProps) {
   }
 
   return (
-    <section className="py-8">
-      <h2 className="text-3xl mb-6">My reviews</h2>
+    // extra space at the top on bigger screens, to make room for the branch.
+    <section className="relative pt-16 md:pt-56 pb-24">
+      {/* a screen wide strip at the top with the branch and fireflies, only on bigger screens. */}
+      <div
+        aria-hidden="true"
+        className="hidden md:block absolute top-0 left-1/2 w-screen h-96 -translate-x-1/2 pointer-events-none"
+      >
+        <Fireflies />
+
+        <Image
+          src="/images/branch.webp"
+          alt=""
+          width={1400}
+          height={368}
+          className="absolute top-4 -left-20 w-5xl max-w-none h-auto brightness-75 opacity-70"
+        />
+      </div>
+
+      {/* heading and number of reviews, placed above the branch. */}
+      <div className="relative flex items-end justify-between mb-12">
+        <h2 className="text-5xl text-cream">My reviews</h2>
+
+        <p className="text-beige/90">
+          {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+        </p>
+      </div>
 
       {error && <p className="text-sm text-red-400 mb-4">{error}</p>}
 
-      {/* shows the user's reviews if there are any, otherwise the empty message. */}
+      {/* the reviews, or an empty message if there are none. */}
       {reviews.length > 0 ? (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col border-t border-gold/20">
           {reviews.map((review) => (
-            <div key={review.id} className="border-b border-gold/20 pb-6">
-              <div className="flex items-start justify-between">
-                <div className="flex flex-col gap-1">
-                  {/* the title links to the book page, so the user can read the book's other reviews. */}
-                  <Link
-                    href={`/book/${review.bookId}`}
-                    className="font-medium hover:text-gold transition-colors"
-                  >
-                    {review.title}
-                  </Link>
-                  <p className="text-sm italic text-gray-300">
-                    {review.author}
-                  </p>
+            <div
+              key={review.id}
+              className="flex flex-col gap-3 py-8 border-b border-gold/20"
+            >
+              <div className="flex items-start justify-between gap-6">
+                <div className="flex flex-col gap-2">
+                  <div className="flex flex-wrap items-baseline gap-x-3">
+                    <Link
+                      href={`/book/${review.bookId}`}
+                      className="font-display italic text-2xl hover:text-gold transition-colors duration-300"
+                    >
+                      {review.title}
+                    </Link>
+                    <p className="text-sm text-beige/70">{review.author}</p>
+                  </div>
                   <StarRating rating={review.rating} />
                 </div>
 
-                <div className="flex gap-4">
+                <div className="flex gap-5 shrink-0">
+                  {/* the icons are only decoration, the text is what screen readers read. */}
                   <Button
                     variant="text"
                     onClick={() => setEditingReview(review)}
                   >
+                    <Pencil size={14} aria-hidden="true" />
                     Edit
                   </Button>
                   <Button
@@ -63,27 +94,28 @@ export default function MyReviews({ reviews }: MyReviewsProps) {
                     onClick={() => handleDelete(review)}
                     disabled={isSaving}
                   >
+                    <Trash2 size={14} aria-hidden="true" />
                     Delete
                   </Button>
                 </div>
               </div>
 
-              {/* only shown if the user wrote a text, since the text is optional. */}
+              {/* the review text is optional, so it is only shown if there is one. */}
               {review.reviewText && (
-                <p className="text-sm text-gray-300 mt-2">
-                  {review.reviewText}
+                <p className="font-display italic text-xl leading-relaxed text-cream/90 max-w-3xl">
+                  &ldquo;{review.reviewText}&rdquo;
                 </p>
               )}
             </div>
           ))}
         </div>
       ) : (
-        <p className="italic text-gray-300 text-center py-8">
+        <p className="font-display italic text-xl text-beige text-center py-8">
           No reviews yet, the archive awaits your thoughts
         </p>
       )}
 
-      {/* the same modal as on the book page, filled in with the review being edited. */}
+      {/* the same modal as on the book page, filled in with the review. */}
       {editingReview && (
         <ReviewModal
           bookId={editingReview.bookId}

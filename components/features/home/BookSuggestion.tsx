@@ -2,17 +2,28 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Diamond } from "lucide-react";
 import Button from "@/components/ui/Button";
 import BookCover from "@/components/ui/BookCover";
+import Fireflies from "@/components/ui/Fireflies";
 import { useBookSuggestion } from "@/hooks/useBookSuggestion";
 
 export default function BookSuggestion() {
-  const { book, isLoading, error, getNewBook } = useBookSuggestion();
+  const {
+    book,
+    isLoading,
+    error,
+    getNewBook,
+    isSaving,
+    saveError,
+    isAdded,
+    addToTbr,
+  } = useBookSuggestion();
 
-  // shown until the first book has arrived. shows the error if it could not be loaded, otherwise a loading message.
+  // shown while the first book is loading, or the error if it could not be loaded.
   if (!book) {
     return (
-      <section className="w-screen relative left-1/2 ml-[-50vw] bg-burgundy text-cream">
+      <section className="text-cream">
         <div className="max-w-7xl mx-auto px-6 py-20">
           <p>{error ?? "Choosing a book for you..."}</p>
         </div>
@@ -21,75 +32,85 @@ export default function BookSuggestion() {
   }
 
   return (
-    // overflow-hidden cuts off the large flowers at the edges of the section.
-    <section className="w-screen relative left-1/2 ml-[-50vw] overflow-hidden bg-burgundy text-cream">
-      {/* thin gold lines at the top and bottom that fade out towards the sides. */}
-      <div className="absolute inset-x-0 top-0 h-px z-20 bg-linear-to-r from-transparent via-gold/50 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-px z-20 bg-linear-to-r from-transparent via-gold/50 to-transparent" />
-
-      {/* large dimmed flowers growing in from the edges of the section. */}
-      <Image
-        src="/images/flowers/ranunculus.webp"
-        alt=""
+    // full width section with a soft golden glow behind the book.
+    <section className="w-screen relative left-1/2 ml-[-50vw] overflow-hidden text-cream bg-[radial-gradient(ellipse_40%_50%_at_72%_50%,rgba(216,188,130,0.13),transparent_70%)]">
+      {/* a faint diagonal beam of light that fades out at the top and bottom. */}
+      <div
         aria-hidden="true"
-        width={800}
-        height={734}
-        className="absolute w-md h-auto -left-40 -top-36 rotate-160 brightness-40 pointer-events-none"
-      />
-      <Image
-        src="/images/flowers/peony.webp"
-        alt=""
-        aria-hidden="true"
-        width={764}
-        height={800}
-        className="absolute w-152 h-auto -right-16 -bottom-48 -scale-x-100 -rotate-12 brightness-40 pointer-events-none"
+        className="absolute inset-0 pointer-events-none bg-[linear-gradient(115deg,transparent_35%,rgba(216,188,130,0.07)_50%,transparent_62%)] mask-[linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]"
       />
 
-      {/* relative and z-10 keep the content above the flowers. */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 flex items-center gap-20 py-24">
-        <div className="flex-1 flex flex-col gap-6">
-          {/* eyebrow and heading grouped so they sit closer together */}
-          <div className="flex flex-col gap-2">
-            <p className="text-sm font-medium text-gold tracking-widest uppercase">
-              The archive has chosen for you
+      {/* small glowing fireflies spread over the section. */}
+      <Fireflies />
+
+      {/* a mossy branch hanging in from the right, only shown on bigger screens. */}
+      <Image
+        src="/images/branch.webp"
+        alt=""
+        aria-hidden="true"
+        width={1400}
+        height={368}
+        className="hidden md:block absolute top-4 -right-20 w-6xl max-w-none h-auto -scale-x-100 brightness-75 pointer-events-none"
+      />
+
+      {/* the content, placed above the decoration. */}
+      <div className="relative max-w-7xl mx-auto px-6 flex items-center gap-20 py-28">
+        <div className="flex-1 flex flex-col gap-7">
+          <div className="flex flex-col gap-1">
+            <p className="font-display italic text-xl text-gold">
+              Tonight&apos;s pick
             </p>
-
-            <h2 className="text-5xl text-gold">Lorehaven suggests</h2>
+            <h2 className="text-6xl text-cream">Lorehaven suggests</h2>
           </div>
 
-          {/* the chosen book's title and author, the title links to the book page */}
-          <div>
+          <div className="flex flex-col gap-1">
             <Link
               href={`/book/${book.id}`}
-              className="text-3xl font-medium hover:text-gold transition-colors duration-300"
+              className="font-display italic text-4xl hover:text-gold transition-colors duration-300"
             >
               {book.title}
             </Link>
-            <p className="text-beige">{book.author}</p>
+            <p className="text-beige">
+              {book.author}
+              {book.publishedYear && ` · ${book.publishedYear}`}
+            </p>
           </div>
 
-          {/* max-w-2xl keeps the lines from getting too long to read comfortably */}
-          <p className="text-cream/90 italic max-w-2xl">
-            &quot;
-            {book.description.length > 450
-              ? `${book.description.slice(0, 450).trim()}...`
+          {/* the description as a short quote, cut after 300 characters. */}
+          <p className="font-display italic text-xl leading-relaxed text-cream/90 max-w-xl">
+            &ldquo;
+            {book.description.length > 300
+              ? `${book.description.slice(0, 300).trim()}...`
               : book.description}
-            &quot;
+            &rdquo;
           </p>
 
+          {/* up to four genres, each with a small gold diamond. */}
           <div className="flex flex-wrap gap-3">
             {book.categories?.slice(0, 4).map((genre) => (
               <span
                 key={genre}
-                className="px-4 py-2 border border-gold/50 text-cream text-sm"
+                className="flex items-center gap-2 px-4 py-2 border border-gold/40 bg-ink/20 text-cream text-sm"
               >
+                <Diamond
+                  size={8}
+                  className="text-gold fill-gold"
+                  aria-hidden="true"
+                />
                 {genre}
               </span>
             ))}
           </div>
 
+          {/* add to TBR is disabled while saving and after the book is added. */}
           <div className="flex gap-3 mt-2">
-            <Button variant="filled">Add to TBR</Button>
+            <Button
+              variant="filled"
+              onClick={addToTbr}
+              disabled={isSaving || isAdded}
+            >
+              {isAdded ? "Added to TBR" : "Add to TBR"}
+            </Button>
 
             <Button variant="outline" onClick={getNewBook} disabled={isLoading}>
               {isLoading ? "Choosing..." : "Show another"}
@@ -97,16 +118,15 @@ export default function BookSuggestion() {
           </div>
 
           {error && <p className="text-sm">{error}</p>}
+          {saveError && <p className="text-sm">{saveError}</p>}
         </div>
 
-        {/* outer frame with a thin gold line and a soft shadow, so the book looks like it stands in front of the flowers */}
-        <div className="w-86 shrink-0 p-2 border border-gold rounded-t-full shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
-          {/* the cover links to the book page. group makes it zoom in on hover. */}
+        <div className="w-86 shrink-0 p-2 border border-gold/60 rounded-t-full shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
           <Link href={`/book/${book.id}`} className="group block">
             <BookCover
               coverUrl={book.coverUrl}
               title={book.title}
-              className="border border-gold/50"
+              className="border border-gold/40"
             />
           </Link>
         </div>

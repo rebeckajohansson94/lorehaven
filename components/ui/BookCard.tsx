@@ -2,7 +2,7 @@ import Link from "next/link";
 import BookCover from "@/components/ui/BookCover";
 
 type BookCardProps = {
-  // only the fields the card shows, so both books from Hardcover and books from the shelves can use it.
+  // only the fields the card shows, so books from both Hardcover and the shelves can use it.
   book: {
     id: string;
     title: string;
@@ -13,25 +13,25 @@ type BookCardProps = {
 
 export default function BookCard({ book }: BookCardProps) {
   return (
-    // group lets the cover zoom in and the title turn gold when the whole card is hovered.
+    // group makes the cover, frame and title react when the card is hovered.
     <Link
       href={`/book/${book.id}`}
-      className="group flex flex-col items-center gap-2 w-full"
+      className="group flex flex-col items-center gap-4 w-full"
     >
-      {/* outer frame with a thin gold line around the cover */}
-      <div className="w-full p-2 border border-gold rounded-t-full">
+      {/* the cover in a gold frame that glows on hover. */}
+      <div className="w-full p-2 border border-gold/40 rounded-t-full shadow-[0_20px_40px_rgba(0,0,0,0.5)] transition duration-300 group-hover:border-gold group-hover:shadow-[0_0_30px_rgba(216,188,130,0.2)]">
         <BookCover
           coverUrl={book.coverUrl}
           title={book.title}
-          className="border border-gold/50"
+          className="border border-gold/30"
         />
       </div>
 
-      <div className="text-center">
-        <p className="font-medium transition-colors duration-300 group-hover:text-gold">
+      <div className="flex flex-col gap-1 text-center">
+        <p className="font-display italic text-xl leading-tight transition-colors duration-300 group-hover:text-gold">
           {book.title}
         </p>
-        <p className="text-sm text-beige">{book.author}</p>
+        <p className="text-sm text-beige/70">{book.author}</p>
       </div>
     </Link>
   );

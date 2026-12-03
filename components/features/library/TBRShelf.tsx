@@ -13,26 +13,32 @@ export default function TBRShelf({ books }: TBRShelfProps) {
   const { isSaving, error, saveToShelf, removeBook } = useLibrary();
 
   return (
-    <section className="py-8">
-      <h2 className="text-3xl mb-6">To be read &middot; TBR</h2>
+    // overflow-x-clip makes the shelf end at the edges of the content.
+    <section className="py-16 overflow-x-clip">
+      <div className="flex items-end justify-between mb-12">
+        <h2 className="text-5xl text-cream">To be read &middot; TBR</h2>
 
-      {error && <p className="text-sm text-gray-300 mb-4">{error}</p>}
+        <p className="text-beige/70">
+          {books.length} {books.length === 1 ? "book" : "books"}
+        </p>
+      </div>
 
-      {/* shows the books if there are any, otherwise the empty state */}
+      {error && <p className="text-sm text-beige mb-4">{error}</p>}
+
+      {/* the books, or an empty message. */}
       {books.length > 0 ? (
-        <div className="grid grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-16 px-3">
           {books.map((book) => (
             <ShelfBookCard
               key={book.bookId}
               book={book}
               onRemove={() => removeBook(book.bookId)}
             >
-              {/* the next step for a book on the TBR is to start reading it */}
+              {/* moves the book to currently reading. */}
               <Button
                 variant="text"
                 onClick={() => saveToShelf(book, "reading")}
                 disabled={isSaving}
-                className="self-center"
               >
                 Start reading
               </Button>
@@ -40,7 +46,7 @@ export default function TBRShelf({ books }: TBRShelfProps) {
           ))}
         </div>
       ) : (
-        <p className="italic text-gray-300 text-center py-8">
+        <p className="font-display italic text-xl text-beige text-center py-8">
           No books added to your TBR yet
         </p>
       )}

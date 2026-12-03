@@ -7,9 +7,9 @@ type StarRatingProps = {
 // the five star positions shown for every rating.
 const stars = [1, 2, 3, 4, 5];
 
-// shows a rating as five stars, where the stars up to the rating are filled. used for both single reviews and the average rating.
+// a rating shown as five stars, filled up to the rating.
 export default function StarRating({ rating }: StarRatingProps) {
-  // rounds the average to a whole star, for example 4.3 becomes 4 filled stars.
+  // rounds to a whole star, for example 4.3 becomes 4 filled stars.
   const filledStars = Math.round(rating);
 
   return (

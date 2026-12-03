@@ -1,27 +1,41 @@
 @import "tailwindcss";
 
+/* the app's colors, tailwind turns them into classes like bg-night and text-gold */
 @theme {
-  --color-ink: #000000;
-  --color-night: #0d1114;
-  --color-burgundy: #2e1217;
-  --color-cream: #f5f0e8;
-  --color-gold: #c9a961;
+  --color-ink: #07090b;
+  --color-night: #0f191c;
+  --color-cream: #f2ece1;
+  --color-gold: #d8bc82;
   --color-beige: #e8e0d8;
 }
 
-/* connects the fonts from layout.tsx to tailwind */
+/* connects the fonts from layout.tsx to tailwind, so font-sans and font-display work */
 @theme inline {
   --font-sans: var(--font-jost);
   --font-display: var(--font-cormorant);
 }
 
+/* the base for the whole page: dark background, light text and no sideways scrolling */
 body {
+  position: relative;
+  isolation: isolate;
   background-color: var(--color-night);
   color: var(--color-cream);
   overflow-x: hidden;
 }
 
-/* all headings use the italic display font */
+/* the small gold dots behind all content, repeated over the whole page */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/images/stars-tile.svg);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* default style for all headings, in the base layer so tailwind classes can override it */
 @layer base {
   h1,
   h2,

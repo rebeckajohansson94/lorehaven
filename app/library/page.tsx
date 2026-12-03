@@ -3,7 +3,6 @@ import TBRShelf from "@/components/features/library/TBRShelf";
 import ReadShelf from "@/components/features/library/ReadShelf";
 import MyReviews from "@/components/features/library/MyReviews";
 import HeroLibrary from "@/components/features/library/HeroLibrary";
-import Divider from "@/components/ui/Divider";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import { getLibraryBooks } from "@/services/library";
@@ -35,11 +34,8 @@ export default async function LibraryPage() {
     <div>
       <HeroLibrary />
       <CurrentlyReading books={readingBooks} />
-      <Divider />
       <TBRShelf books={tbrBooks} />
-      <Divider />
       <ReadShelf books={readBooks} />
-      <Divider />
       <MyReviews reviews={reviews} />
     </div>
   );

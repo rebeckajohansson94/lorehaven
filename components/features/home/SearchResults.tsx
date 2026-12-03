@@ -19,12 +19,17 @@ export default function SearchResults({
 }: SearchResultsProps) {
   return (
     <>
-      {/* tells the user what the list shows, so it is clear even after scrolling past the subgenre cards. */}
+      {/* a heading that tells the user what the list shows. */}
       {results.length > 0 && (
         <h3 className="text-3xl text-gold text-center mb-8">{heading}</h3>
       )}
       <BookList books={results} />
-      <div className="flex justify-center gap-4 mt-8">
+      {/* extra space at the bottom only when there are results, so the next section doesn't get too close. */}
+      <div
+        className={`flex justify-center gap-4 mt-8 ${
+          results.length > 0 ? "pb-24" : ""
+        }`}
+      >
         {hasMore && (
           <Button variant="outline" onClick={onLoadMore}>
             Load more
