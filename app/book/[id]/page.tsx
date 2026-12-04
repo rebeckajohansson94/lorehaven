@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import BookInfo from "@/components/features/book/BookInfo";
 import SimilarBooks from "@/components/features/book/SimilarBooks";
 import ReviewSection from "@/components/features/book/ReviewSection";
@@ -17,29 +18,26 @@ type BookPageProps = {
 
 export default async function BookPage({ params }: BookPageProps) {
   const { id } = await params;
-
-  // gets the selected book from Hardcover.
   const book = await getBookById(id);
 
-  // stops here if no book was found.
+  // a book that does not exist is an expected error, so Next.js shows its 404 page.
   if (!book) {
-    return <p>Book not found.</p>;
+    notFound();
   }
 
-  // gets four similar books based on one of the book's genres.
   const similarBooks = await getSimilarBooks(book);
 
-  // checks if someone is signed in, and if so, which shelf this book is on, so the shelf buttons show the right state when the page loads.
+  // the shelf is read from the database, so the shelf buttons show the right state when the page loads.
   const session = await getSession();
   const shelfStatus = session
     ? await getLibraryBookStatus(session.user.id, book.id)
     : null;
 
-  // gets all reviews and Lorehaven's average rating for this book. everyone can see these, signed in or not.
+  // everyone can see the reviews and the average rating, signed in or not.
   const reviews = await getBookReviews(book.id);
   const averageRating = await getAverageRating(book.id);
 
-  // gets the signed in user's own review, so the modal can be filled in when editing. signed out users have no review.
+  // the user's own review fills in the modal when editing.
   const userReview = session
     ? await getUserReview(session.user.id, book.id)
     : null;

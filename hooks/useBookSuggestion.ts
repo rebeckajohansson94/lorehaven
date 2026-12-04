@@ -1,4 +1,4 @@
-// gets a random book suggestion for the home page, a new one on "show another", and adds it to the user's TBR.
+// gets a random book suggestion for the home page, a new one on "show another", and lets the user add it to their TBR.
 
 import { useEffect, useState } from "react";
 import type { Book } from "@/types/book";
@@ -9,10 +9,10 @@ export function useBookSuggestion() {
   const [book, setBook] = useState<Book | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // true when the book that is shown has been added to the TBR.
+  const [isAdded, setIsAdded] = useState(false);
   const { user, signInWithGoogle } = useAuth();
-  const { isSaving, error: saveError, savedBookId, saveToShelf } = useLibrary();
-  // true when the shown book was just added. a new suggestion has another id, so it resets by itself.
-  const isAdded = book !== null && savedBookId === book.id;
+  const { isSaving, error: saveError, saveToShelf } = useLibrary();
 
   // fetches a new random book from the api route.
   async function getNewBook() {
@@ -28,24 +28,29 @@ export function useBookSuggestion() {
 
       const newBook: Book = await res.json();
       setBook(newBook);
+      // a new book has not been added yet.
+      setIsAdded(false);
     } catch (err) {
       console.error(err);
       setError("Something went wrong while getting a book suggestion.");
     } finally {
-      // runs whether it worked or not, so the loading always stops.
       setIsLoading(false);
     }
   }
 
-  // signed out users are asked to sign in first, signed in users get the book saved on their TBR.
-  function addToTbr() {
-    if (!user || !book) {
+  // saves the book on the TBR. signed out users are asked to sign in first.
+  async function addToTbr() {
+    if (!book) {
+      return;
+    }
+
+    if (!user) {
       signInWithGoogle();
       return;
     }
 
     // books from Hardcover use id, but the shelves use bookId, so the book is reshaped.
-    saveToShelf(
+    const added = await saveToShelf(
       {
         bookId: book.id,
         title: book.title,
@@ -54,9 +59,13 @@ export function useBookSuggestion() {
       },
       "tbr",
     );
+
+    if (added) {
+      setIsAdded(true);
+    }
   }
 
-  // fetches a book suggestion when the page loads.
+  // fetches the first book when the page loads. loadFirstBook is needed, since calling getNewBook directly here gives an ESLint error.
   useEffect(() => {
     async function loadFirstBook() {
       await getNewBook();

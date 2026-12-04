@@ -10,28 +10,31 @@ import type { LibraryBook, ShelfStatus } from "@/types/library";
 export function useLibrary() {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // the id of the last saved book, so a component can show "Added to TBR".
-  const [savedBookId, setSavedBookId] = useState<string | null>(null);
 
-  // saves a book on a shelf, or moves it if it is already saved. Omit means the book without its status, since the status is sent separately.
+  // saves a book on a shelf, or moves it if it is already saved. returns true if it worked, so a component can show that the book was added.
   async function saveToShelf(
     book: Omit<LibraryBook, "status">,
     status: ShelfStatus,
-  ) {
+  ): Promise<boolean> {
     setIsSaving(true);
     setError(null);
 
     try {
-      await saveLibraryBookAction({ ...book, status });
+      const result = await saveLibraryBookAction({ ...book, status });
 
-      // only set when the save worked, so "added" is never shown for a book that failed.
-      setSavedBookId(book.bookId);
+      // expected errors come back as an answer from the action, for example when the user is not signed in.
+      if (result.error) {
+        setError(result.error);
+        return false;
+      }
+
+      return true;
     } catch (err) {
+      // only unexpected errors end up here, for example if the database or the internet stops working.
       console.error(err);
-
       setError("Something went wrong while saving the book. Please try again.");
+      return false;
     } finally {
-      // runs whether it worked or not, so the saving always stops.
       setIsSaving(false);
     }
   }
@@ -42,10 +45,13 @@ export function useLibrary() {
     setError(null);
 
     try {
-      await removeLibraryBookAction(bookId);
+      const result = await removeLibraryBookAction(bookId);
+
+      if (result.error) {
+        setError(result.error);
+      }
     } catch (err) {
       console.error(err);
-
       setError(
         "Something went wrong while removing the book. Please try again.",
       );
@@ -57,7 +63,6 @@ export function useLibrary() {
   return {
     isSaving,
     error,
-    savedBookId,
     saveToShelf,
     removeBook,
   };

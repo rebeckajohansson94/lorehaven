@@ -1,10 +1,10 @@
-// handles everything Lorehaven gets from Hardcover: searching, browsing a genre, one specific book, similar books and a random suggestion. this is the only file that sends queries to Hardcover.
+// everything Lorehaven gets from Hardcover: search, genres, one book, similar books and a random suggestion. the only file that sends queries to Hardcover.
 
 import { fetchFromHardcover } from "@/lib/hardcover-client";
 import { subgenres } from "@/lib/subgenres";
 import type { Book } from "@/types/book";
 
-// a book from Hardcover's search engine, used when searching by title or author. the data is flat, for example the authors are a simple list of names.
+// a book from Hardcover's search engine. the data is flat, for example the authors are a list of names.
 type SearchResultBook = {
   id: string;
   title: string;
@@ -17,7 +17,7 @@ type SearchResultBook = {
   image?: { url?: string };
 };
 
-// a book from Hardcover's database, used for genres and single books. the data is nested, since the author and genres live in their own tables.
+// a book from Hardcover's database. the data is nested, since the author and genres live in their own tables.
 type DatabaseBook = {
   id: string;
   title: string;
@@ -30,7 +30,7 @@ type DatabaseBook = {
   image?: { url?: string };
 };
 
-// the book fields asked for in every database query, kept in one place so all queries ask for the same data.
+// kept in one place, so every database query asks for the same fields.
 const databaseBookFields = `
   id
   title
@@ -64,7 +64,7 @@ function searchResultToBook(raw: SearchResultBook): Book {
   };
 }
 
-// turns a book from the database into Lorehaven's own Book type. the author and genres are picked out of their nested lists.
+// turns a database book into Lorehaven's own Book type, picking the author and genres out of their nested lists.
 function databaseBookToBook(raw: DatabaseBook): Book {
   return {
     id: raw.id,
@@ -79,7 +79,7 @@ function databaseBookToBook(raw: DatabaseBook): Book {
   };
 }
 
-// genre words that show that a book is for children. Lorehaven is not meant for children's books, so these are removed.
+// Lorehaven is not meant for children's books, so books with these genres are removed.
 const childrenGenres = [
   "juvenile fiction",
   "children's stories",
@@ -88,7 +88,7 @@ const childrenGenres = [
   "middle grade",
 ];
 
-// checks that a book has a description and a cover, and is not a children's book.
+// keeps only books with a description and a cover that are not children's books.
 function isUsableBook(book: Book): boolean {
   const genres = (book.categories ?? []).map((genre) => genre.toLowerCase());
 
@@ -101,7 +101,7 @@ function isUsableBook(book: Book): boolean {
   );
 }
 
-// searches Hardcover's search engine by title or author.
+// searches Hardcover by title or author.
 export async function searchBooks(searchText: string): Promise<Book[]> {
   // JSON.stringify adds quotes and escapes special characters, so the search text cannot break the query.
   const query = `
@@ -142,13 +142,13 @@ export async function getGenreBooks(genre: string): Promise<Book[]> {
   return (data.data?.books ?? []).map(databaseBookToBook).filter(isUsableBook);
 }
 
-// gets one specific book by its id, or null if it does not exist.
+// gets one book by its id, or null if it does not exist.
 export async function getBookById(id: string): Promise<Book | null> {
   const bookId = Number(id);
 
-  // makes sure the id is a number before it is put into the query.
+  // an id that is not a number can never be a book, so it is treated like a book that does not exist. this also keeps it out of the query.
   if (!Number.isInteger(bookId)) {
-    throw new Error("Invalid book id");
+    return null;
   }
 
   const query = `
@@ -171,7 +171,7 @@ export async function getBookById(id: string): Promise<Book | null> {
 export async function getSimilarBooks(book: Book): Promise<Book[]> {
   const genres = book.categories ?? [];
 
-  // prefers one of Lorehaven's subgenres. if the book has none of them, its first genre is used instead.
+  // prefers one of Lorehaven's subgenres, otherwise the book's first genre.
   const genre =
     subgenres.find((subgenre) => genres.includes(subgenre.name))?.name ??
     genres[0];
@@ -189,7 +189,7 @@ export async function getSimilarBooks(book: Book): Promise<Book[]> {
     .slice(0, 4);
 }
 
-// picks one random popular book from a random Lorehaven subgenre, or null if none was found.
+// picks a random popular book from a random Lorehaven subgenre, or null if none was found.
 export async function getBookSuggestion(): Promise<Book | null> {
   const subgenre = subgenres[Math.floor(Math.random() * subgenres.length)];
   const books = await getGenreBooks(subgenre.name);
