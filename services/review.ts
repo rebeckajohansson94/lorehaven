@@ -1,9 +1,9 @@
-// handles all CRUD for reviews: getting, saving, editing and deleting them, and the average rating for a book. this is the only file that sends queries to the review table in MySQL.
+// all CRUD for reviews, and the average rating for a book. the only file that sends queries to the review table.
 
 import { db } from "@/lib/db";
 import type { Review } from "@/types/review";
 
-// the columns every review query asks for. kept in one place so all queries return the same shape as the Review type. the reviewer's name comes from Better Auth's user table through the JOIN.
+// kept in one place, so every review query returns the same shape as the Review type. the reviewer's name comes from the user table through the JOIN.
 const reviewColumns = `
   review.id,
   user.name AS username,
@@ -14,7 +14,7 @@ const reviewColumns = `
   review.review_text AS reviewText
 `;
 
-// gets all reviews for one book, newest first. shown on the book page.
+// all reviews for one book, newest first. shown on the book page.
 export async function getBookReviews(bookId: string): Promise<Review[]> {
   const [rows] = await db.query(
     `SELECT ${reviewColumns}
@@ -28,7 +28,7 @@ export async function getBookReviews(bookId: string): Promise<Review[]> {
   return rows as Review[];
 }
 
-// gets all reviews the user has written, newest first. shown in My Library.
+// all reviews the user has written, newest first. shown in My Library.
 export async function getUserReviews(userId: string): Promise<Review[]> {
   const [rows] = await db.query(
     `SELECT ${reviewColumns}
@@ -42,7 +42,7 @@ export async function getUserReviews(userId: string): Promise<Review[]> {
   return rows as Review[];
 }
 
-// gets the user's own review of one book, or null if they have not reviewed it. used to fill in the modal when editing.
+// the user's own review of a book, or null. fills in the modal when editing.
 export async function getUserReview(
   userId: string,
   bookId: string,
@@ -55,13 +55,13 @@ export async function getUserReview(
     [userId, bookId],
   );
 
-  // there can only be one row per user and book because of one_review_per_user.
+  // there can only be one row per user and book, because of one_review_per_user.
   const reviews = rows as Review[];
 
   return reviews[0] ?? null;
 }
 
-// gets Lorehaven's own average rating for a book, rounded to one decimal, or null if nobody has reviewed it yet.
+// Lorehaven's own average rating, rounded to one decimal, or null if nobody has reviewed the book yet.
 export async function getAverageRating(bookId: string): Promise<number | null> {
   const [rows] = await db.query(
     `SELECT ROUND(AVG(rating), 1) AS average
@@ -73,11 +73,11 @@ export async function getAverageRating(bookId: string): Promise<number | null> {
   // MySQL sends the average back as text, for example "4.3", so it is turned into a number.
   const average = (rows as { average: string | null }[])[0]?.average;
 
-  return average === null || average === undefined ? null : Number(average);
+  return average ? Number(average) : null;
 }
 
-// saves a review. if the user has already reviewed the book, the rating and text are updated on the same row instead of creating a new review.
-// Omit takes the Review type without id and username, since MySQL creates the id and the name already lives in the user table.
+// if the user has already reviewed the book, the same row is updated instead of creating a new review.
+// Omit removes id and username, since MySQL creates the id and the name lives in the user table.
 export async function saveReview(
   userId: string,
   review: Omit<Review, "id" | "username">,
@@ -99,7 +99,7 @@ export async function saveReview(
   );
 }
 
-// deletes the user's review of a book. user_id is part of the query, so users can only delete their own reviews.
+// user_id is part of the query, so users can only delete their own reviews.
 export async function deleteReview(
   userId: string,
   bookId: string,

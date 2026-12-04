@@ -1,9 +1,9 @@
-// handles all CRUD for the user's shelves in My Library: getting, saving, moving and removing books. this is the only file that sends queries to the library_book table in MySQL.
+// all CRUD for the shelves in My Library. the only file that sends queries to the library_book table.
 
 import { db } from "@/lib/db";
 import type { LibraryBook, ShelfStatus } from "@/types/library";
 
-// gets all books on the user's shelves, newest first. AS renames the columns so they match the LibraryBook type.
+// gets all books on the user's shelves, newest first. AS renames the columns to match the LibraryBook type.
 export async function getLibraryBooks(userId: string): Promise<LibraryBook[]> {
   const [rows] = await db.query(
     `SELECT book_id AS bookId, title, author, cover_url AS coverUrl, status
@@ -16,7 +16,7 @@ export async function getLibraryBooks(userId: string): Promise<LibraryBook[]> {
   return rows as LibraryBook[];
 }
 
-// saves a book on one of the user's shelves. if the user has already saved the book, only the status is changed, so the book moves to the new shelf instead of being saved twice.
+// saves a book on a shelf. if it is already saved, only the status changes, so the book moves instead of being saved twice.
 export async function saveLibraryBook(
   userId: string,
   book: LibraryBook,
@@ -37,7 +37,7 @@ export async function saveLibraryBook(
   );
 }
 
-// removes a book from the user's shelves. user_id is part of the query, so users can only remove their own books.
+// user_id is part of the query, so users can only remove their own books.
 export async function removeLibraryBook(
   userId: string,
   bookId: string,
@@ -49,7 +49,7 @@ export async function removeLibraryBook(
   );
 }
 
-// gets which shelf one specific book is on for the user, or null if the user has not saved the book.
+// gets which shelf a book is on, or null if the user has not saved it.
 export async function getLibraryBookStatus(
   userId: string,
   bookId: string,
@@ -61,7 +61,7 @@ export async function getLibraryBookStatus(
     [userId, bookId],
   );
 
-  // the query returns a list, but there can only be one row per user and book because of one_book_per_user.
+  // there can only be one row per user and book, because of one_book_per_user.
   const books = rows as { status: ShelfStatus }[];
 
   return books[0]?.status ?? null;

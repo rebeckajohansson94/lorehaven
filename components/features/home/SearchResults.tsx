@@ -5,42 +5,54 @@ import type { Book } from "@/types/book";
 type SearchResultsProps = {
   heading: string;
   results: Book[];
+  isLoading: boolean;
+  error: string | null;
   hasMore: boolean;
   onLoadMore: () => void;
   onClearResults: () => void;
 };
 
+// shows one thing at a time: loading, an error, nothing or the books.
 export default function SearchResults({
   heading,
   results,
+  isLoading,
+  error,
   hasMore,
   onLoadMore,
   onClearResults,
 }: SearchResultsProps) {
+  if (isLoading) {
+    return (
+      <p className="text-center italic text-beige pb-24">
+        Searching the archive...
+      </p>
+    );
+  }
+
+  if (error) {
+    return <p className="text-center text-beige pb-24">{error}</p>;
+  }
+
+  if (results.length === 0) {
+    return null;
+  }
+
   return (
-    <>
-      {/* a heading that tells the user what the list shows. */}
-      {results.length > 0 && (
-        <h3 className="text-3xl text-gold text-center mb-8">{heading}</h3>
-      )}
+    <div className="pb-24">
+      <h3 className="text-3xl text-gold text-center mb-8">{heading}</h3>
       <BookList books={results} />
-      {/* extra space at the bottom only when there are results, so the next section doesn't get too close. */}
-      <div
-        className={`flex justify-center gap-4 mt-8 ${
-          results.length > 0 ? "pb-24" : ""
-        }`}
-      >
+
+      <div className="flex justify-center gap-4 mt-8">
         {hasMore && (
           <Button variant="outline" onClick={onLoadMore}>
             Load more
           </Button>
         )}
-        {results.length > 0 && (
-          <Button variant="outline" onClick={onClearResults}>
-            Clear results
-          </Button>
-        )}
+        <Button variant="outline" onClick={onClearResults}>
+          Clear results
+        </Button>
       </div>
-    </>
+    </div>
   );
 }

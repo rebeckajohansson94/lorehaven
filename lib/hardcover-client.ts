@@ -1,6 +1,6 @@
-// shared connection to Hardcover's GraphQL api. this file only handles the request itself, not what kind of book data that is asked for.
+// the connection to Hardcover's GraphQL api. it only sends the request, while services/hardcover.ts decides what to ask for.
 
-// Hardcover always returns data, errors, or both. T lets each query decide what shape its own data has.
+// Hardcover returns data, errors or both. T lets each query decide what shape its data has.
 export type HardcoverResponse<T> = {
   data?: T;
   errors?: {
@@ -8,7 +8,7 @@ export type HardcoverResponse<T> = {
   }[];
 };
 
-// sends a GraphQL query created by the search or book service to Hardcover. the specific query is created in another file and passed in here.
+// sends a query to Hardcover together with the private api key.
 export async function fetchFromHardcover<T>(
   query: string,
 ): Promise<HardcoverResponse<T>> {
@@ -18,7 +18,6 @@ export async function fetchFromHardcover<T>(
     throw new Error("Hardcover API key is missing");
   }
 
-  // sends the query together with the private api key.
   const response = await fetch("https://api.hardcover.app/v1/graphql", {
     method: "POST",
     headers: {
@@ -28,14 +27,14 @@ export async function fetchFromHardcover<T>(
     body: JSON.stringify({ query }),
   });
 
-  // catches normal http errors, for example rate limits or server errors.
+  // http errors, for example rate limits or server errors.
   if (!response.ok) {
     throw new Error(`Hardcover error: ${response.status}`);
   }
 
   const data: HardcoverResponse<T> = await response.json();
 
-  // GraphQL can return its own errors even when the http request succeeded.
+  // GraphQL can return its own errors even when the http request worked.
   if (data.errors?.length) {
     throw new Error(data.errors[0].message);
   }

@@ -31,6 +31,13 @@ export default function BookSuggestion() {
     );
   }
 
+  // long descriptions are cut at the last space before 300 characters, so no word is cut in half.
+  const shortText = book.description.slice(0, 300);
+  const description =
+    book.description.length > 300
+      ? `${shortText.slice(0, shortText.lastIndexOf(" "))}...`
+      : book.description;
+
   return (
     // full width section with a soft golden glow behind the book.
     <section className="w-screen relative left-1/2 ml-[-50vw] overflow-hidden text-cream bg-[radial-gradient(ellipse_40%_50%_at_72%_50%,rgba(216,188,130,0.13),transparent_70%)]">
@@ -40,10 +47,9 @@ export default function BookSuggestion() {
         className="absolute inset-0 pointer-events-none bg-[linear-gradient(115deg,transparent_35%,rgba(216,188,130,0.07)_50%,transparent_62%)] mask-[linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]"
       />
 
-      {/* small glowing fireflies spread over the section. */}
       <Fireflies />
 
-      {/* a mossy branch hanging in from the right, only shown on bigger screens. */}
+      {/* a mossy branch hanging in from the right, only on bigger screens. */}
       <Image
         src="/images/branch.webp"
         alt=""
@@ -53,7 +59,7 @@ export default function BookSuggestion() {
         className="hidden md:block absolute top-4 -right-20 w-6xl max-w-none h-auto -scale-x-100 brightness-75 pointer-events-none"
       />
 
-      {/* the content, placed above the decoration. */}
+      {/* relative keeps the content above the decoration. */}
       <div className="relative max-w-7xl mx-auto px-6 flex items-center gap-20 py-28">
         <div className="flex-1 flex flex-col gap-7">
           <div className="flex flex-col gap-1">
@@ -76,16 +82,10 @@ export default function BookSuggestion() {
             </p>
           </div>
 
-          {/* the description as a short quote, cut after 300 characters. */}
           <p className="font-display italic text-xl leading-relaxed text-cream/90 max-w-xl">
-            &ldquo;
-            {book.description.length > 300
-              ? `${book.description.slice(0, 300).trim()}...`
-              : book.description}
-            &rdquo;
+            &ldquo;{description}&rdquo;
           </p>
 
-          {/* up to four genres, each with a small gold diamond. */}
           <div className="flex flex-wrap gap-3">
             {book.categories?.slice(0, 4).map((genre) => (
               <span
@@ -102,8 +102,8 @@ export default function BookSuggestion() {
             ))}
           </div>
 
-          {/* add to TBR is disabled while saving and after the book is added. */}
           <div className="flex gap-3 mt-2">
+            {/* disabled while saving and after the book is added. */}
             <Button
               variant="filled"
               onClick={addToTbr}

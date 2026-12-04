@@ -1,9 +1,9 @@
+// searches books by title or author, or browses the most-read books in a subgenre.
+
 import { useState } from "react";
+import { usePagination } from "@/hooks/usePagination";
 import type { Subgenre } from "@/lib/subgenres";
 import type { Book } from "@/types/book";
-
-// how many books are shown at first, and how many more are shown on each "load more".
-const booksPerPage = 10;
 
 export function useSearch() {
   const [searchText, setSearchText] = useState("");
@@ -13,16 +13,15 @@ export function useSearch() {
   const [results, setResults] = useState<Book[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // shows 10 books at a time.
+  const pagination = usePagination(results, 10);
 
-  // controls how many books are currently visible.
-  const [visibleCount, setVisibleCount] = useState(booksPerPage);
-
-  // fetches books from one of Lorehaven's API routes and stores them as results. shared by the text search and the subgenre cards, since both work the same way and only the url differs.
+  // shared by the text search and the subgenre cards, since only the url and the error message differ.
   async function fetchBooks(url: string, errorMessage: string) {
     setIsLoading(true);
     setError(null);
-    // starts from the first page again for every new search.
-    setVisibleCount(booksPerPage);
+    // every new search starts from the first page.
+    pagination.reset();
 
     try {
       const res = await fetch(url);
@@ -31,21 +30,17 @@ export function useSearch() {
         throw new Error(errorMessage);
       }
 
-      // converts the JSON response into books and stores them as results.
       const books: Book[] = await res.json();
       setResults(books);
     } catch (err) {
       console.error(err);
-
       setError(errorMessage);
       setResults([]);
     } finally {
-      // stops the loading state whether the request succeeds or fails.
       setIsLoading(false);
     }
   }
 
-  // searches by the title or author the user typed.
   function searchByText(text: string) {
     setSelectedSubgenre(null);
 
@@ -57,7 +52,6 @@ export function useSearch() {
     );
   }
 
-  // gets the most-read books in the selected subgenre.
   function selectSubgenre(subgenre: Subgenre) {
     setSearchText("");
     setSelectedSubgenre(subgenre);
@@ -70,37 +64,26 @@ export function useSearch() {
     );
   }
 
-  // shows 10 more books when the user clicks "load more".
-  function loadMore() {
-    setVisibleCount((prev) => prev + booksPerPage);
-  }
-
-  // resets the search and removes the visible results and selected subgenre.
+  // empties the search and the results.
   function clearResults() {
     setSearchText("");
     setSelectedSubgenre(null);
     setResults([]);
     setError(null);
-    setVisibleCount(booksPerPage);
+    pagination.reset();
   }
-
-  // shows only the number of books allowed by visibleCount. slice never returns more books than there are, so fewer than 10 is fine.
-  const visibleResults = results.slice(0, visibleCount);
-
-  // true when there are more books left to show, hides the "load more" button when all books are visible.
-  const hasMore = visibleCount < results.length;
 
   return {
     searchText,
     setSearchText,
     selectedSubgenre,
-    visibleResults,
-    hasMore,
+    visibleResults: pagination.visibleItems,
+    hasMore: pagination.hasMore,
+    loadMore: pagination.loadMore,
     isLoading,
     error,
     searchByText,
     selectSubgenre,
-    loadMore,
     clearResults,
   };
 }

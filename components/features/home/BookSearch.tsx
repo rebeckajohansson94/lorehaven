@@ -5,7 +5,6 @@ import SearchSection from "./SearchSection";
 import SearchResults from "./SearchResults";
 
 export default function BookSearch() {
-  // gets all search state and functions from the search hook.
   const search = useSearch();
 
   return (
@@ -18,6 +17,8 @@ export default function BookSearch() {
             : "Search results"
         }
         results={search.visibleResults}
+        isLoading={search.isLoading}
+        error={search.error}
         hasMore={search.hasMore}
         onLoadMore={search.loadMore}
         onClearResults={search.clearResults}
