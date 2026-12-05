@@ -7,9 +7,13 @@ type SimilarBooksProps = {
 
 export default function SimilarBooks({ books }: SimilarBooksProps) {
   return (
-    <section className="py-8">
-      <p className="text-sm italic text-gold mb-3">You might also love</p>
-      <h2 className="text-3xl mb-6">Similar books</h2>
+    <section className="flex flex-col gap-12 py-16">
+      <div className="flex flex-col gap-1">
+        <p className="font-display italic text-2xl text-gold">
+          You might also love
+        </p>
+        <h2 className="text-5xl md:text-6xl text-cream">Similar books</h2>
+      </div>
 
       <BookList books={books} />
     </section>

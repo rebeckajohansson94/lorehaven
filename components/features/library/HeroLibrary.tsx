@@ -1,9 +1,9 @@
 export default function HeroLibrary() {
   return (
-    // full width hero that fades out at the bottom into the page background.
-    <section className="w-screen relative left-1/2 ml-[-50vw] h-[85vh] flex items-end justify-center mask-[linear-gradient(to_bottom,black_75%,transparent)]">
+    // full screen hero that fades out at the bottom. pt-20 leaves about the same space under the navbar as above it.
+    <section className="w-screen relative left-1/2 ml-[-50vw] h-screen pt-20 flex items-end justify-center mask-[linear-gradient(to_bottom,black_75%,transparent)]">
       {/* three arches like windows, each showing its own part of the forest image. the middle one is taller. */}
-      <div className="flex items-end w-full max-w-360 h-[90%] gap-2 px-8">
+      <div className="flex items-end w-full max-w-360 h-full gap-2 px-8">
         <div className="flex-1 h-[85%] rounded-t-full border border-b-0 border-gold/40 bg-[url(/images/hero-forest.webp)] bg-cover bg-left" />
         <div className="flex-1 h-full rounded-t-full border border-b-0 border-gold/40 bg-[url(/images/hero-forest.webp)] bg-cover bg-center" />
         <div className="flex-1 h-[85%] rounded-t-full border border-b-0 border-gold/40 bg-[url(/images/hero-forest.webp)] bg-cover bg-right" />

@@ -35,29 +35,40 @@ export default function ReviewSection({
   const { visibleItems, hasMore, loadMore } = usePagination(reviews, 5);
 
   return (
-    <section id="reviews" className="py-8 my-8 scroll-mt-28">
-      <p className="text-sm italic text-gold mb-3">What readers think</p>
-      <h2 className="text-3xl mb-6">Ratings & Reviews</h2>
+    <section
+      id="reviews"
+      className="flex flex-col gap-12 pt-16 pb-24 scroll-mt-28"
+    >
+      <div className="flex flex-col gap-1">
+        <p className="font-display italic text-2xl text-gold">
+          What readers think
+        </p>
+        <h2 className="text-5xl md:text-6xl text-cream">Ratings & Reviews</h2>
+      </div>
 
-      <div className="flex gap-8">
-        <div className="w-48 shrink-0 flex flex-col gap-4">
+      <div className="flex flex-col md:flex-row gap-12">
+        <div className="w-56 shrink-0 flex flex-col gap-4">
           {/* Lorehaven's own average rating, calculated with AVG() in the database. */}
-          <div className="border border-gold/30 px-8 py-16 flex flex-col items-center gap-4">
-            {averageRating !== null ? (
-              <>
-                <span className="text-4xl text-gold">{averageRating}</span>
-                <StarRating rating={averageRating} />
-                <span className="text-xs text-gray-300">
-                  {reviews.length === 1
-                    ? "Based on 1 review"
-                    : `Based on ${reviews.length} reviews`}
+          <div className="p-2 border border-gold/40 rounded-t-full">
+            <div className="aspect-4/5 rounded-t-full border border-gold/15 bg-ink bg-[radial-gradient(ellipse_85%_55%_at_50%_100%,rgba(216,188,130,0.2),transparent_70%)] flex flex-col items-center justify-center gap-3 px-4 text-center">
+              {averageRating !== null ? (
+                <>
+                  <span className="font-display italic text-6xl text-gold">
+                    {averageRating}
+                  </span>
+                  <StarRating rating={averageRating} />
+                  <span className="text-sm text-beige">
+                    {reviews.length === 1
+                      ? "Based on 1 review"
+                      : `Based on ${reviews.length} reviews`}
+                  </span>
+                </>
+              ) : (
+                <span className="font-display italic text-xl text-beige">
+                  No ratings yet
                 </span>
-              </>
-            ) : (
-              <span className="text-sm text-gray-300 text-center">
-                No ratings yet
-              </span>
-            )}
+              )}
+            </div>
           </div>
 
           {isSignedIn ? (
@@ -71,17 +82,22 @@ export default function ReviewSection({
           )}
         </div>
 
-        <div className="flex-1 flex flex-col gap-6 border-l border-gold/20 pl-8">
+        <div className="flex-1 flex flex-col border-t border-gold/20">
           {reviews.length > 0 ? (
             <>
               {visibleItems.map((review) => (
-                <div key={review.id} className="border-b border-gold/20 pb-6">
-                  <p className="font-medium">{review.username}</p>
+                <div
+                  key={review.id}
+                  className="flex flex-col gap-2 py-8 border-b border-gold/20"
+                >
+                  <p className="font-display italic text-2xl text-cream">
+                    {review.username}
+                  </p>
                   <StarRating rating={review.rating} />
-                  {/* the text is optional, so it is only shown if the user wrote one. */}
+                  {/* the text is optional, so it is only shown if the user wrote one. shown like a small quote. */}
                   {review.reviewText && (
-                    <p className="text-sm text-gray-300 mt-2">
-                      {review.reviewText}
+                    <p className="font-display italic text-xl leading-relaxed text-cream/90 max-w-3xl mt-1">
+                      &ldquo;{review.reviewText}&rdquo;
                     </p>
                   )}
                 </div>
@@ -91,14 +107,14 @@ export default function ReviewSection({
                 <Button
                   variant="outline"
                   onClick={loadMore}
-                  className="self-start"
+                  className="self-start mt-8"
                 >
                   Load more reviews
                 </Button>
               )}
             </>
           ) : (
-            <p className="text-sm text-gray-300">
+            <p className="font-display italic text-xl text-beige py-8">
               No reviews yet. Be the first to share your thoughts.
             </p>
           )}

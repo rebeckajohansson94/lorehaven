@@ -11,7 +11,7 @@ type ReviewModalProps = {
   bookId: string;
   title: string;
   author: string;
-  // the user's earlier review of this book, or null if they have not written one. used to fill in the modal when editing.
+  // the user's earlier review, or null. fills in the modal when editing.
   existingReview: Review | null;
   onClose: () => void;
 };
@@ -27,14 +27,13 @@ export default function ReviewModal({
   onClose,
 }: ReviewModalProps) {
   const { isSaving, error, submitReview } = useReview();
-
-  // starts with the earlier rating and text when editing, otherwise empty. 0 means no star is chosen yet.
+  // starts with the earlier review when editing. 0 means no star is chosen yet.
   const [rating, setRating] = useState(existingReview?.rating ?? 0);
   const [reviewText, setReviewText] = useState(
     existingReview?.reviewText ?? "",
   );
 
-  // saves the review and closes the modal, but only if saving worked. if it fails, the modal stays open so the text is not lost.
+  // closes the modal only if saving worked, so the text isn't lost if it fails.
   async function handleSubmit() {
     const saved = await submitReview({
       bookId,
@@ -51,18 +50,18 @@ export default function ReviewModal({
 
   return (
     <Modal onClose={onClose}>
-      <p className="text-sm italic text-gold">
-        {existingReview ? "Edit your review" : "Write a review"}
-      </p>
-      <h2 className="text-2xl">{title}</h2>
-      <p className="italic text-gray-300 mb-4">{author}</p>
-
-      <div className="border-t border-gold/20 pt-4 mb-4">
-        <p className="text-xs text-gold tracking-widest uppercase mb-2">
-          Your rating
+      <div className="flex flex-col gap-1 mb-6">
+        <p className="font-display italic text-xl text-gold">
+          {existingReview ? "Edit your review" : "Write a review"}
         </p>
+        <h2 className="text-4xl text-cream">{title}</h2>
+        <p className="font-display italic text-xl text-beige">{author}</p>
+      </div>
 
-        {/* one button per star. every star up to the chosen rating is filled with gold. */}
+      <div className="flex flex-col gap-2 border-t border-gold/20 pt-6 mb-6">
+        <p className="font-display italic text-xl text-gold">Your rating</p>
+
+        {/* one button per star, filled up to the chosen rating. */}
         <div className="flex gap-1">
           {stars.map((star) => (
             <button
@@ -73,7 +72,6 @@ export default function ReviewModal({
               aria-pressed={rating === star}
               className="text-gold cursor-pointer"
             >
-              {/* aria-hidden because the button already has a label, so screen readers do not read the icon too. */}
               <Star
                 aria-hidden
                 className={`size-7 ${star <= rating ? "fill-gold" : ""}`}
@@ -83,19 +81,24 @@ export default function ReviewModal({
         </div>
       </div>
 
-      <div className="mb-6">
-        <p className="text-xs text-gold tracking-widest uppercase mb-2">
+      {/* a label connected to the textarea with htmlFor and id, so screen readers know what the field is for. */}
+      <div className="flex flex-col gap-2 mb-6">
+        <label
+          htmlFor="review-text"
+          className="font-display italic text-xl text-gold"
+        >
           Your review{" "}
-          <span className="normal-case tracking-normal text-gray-400">
+          <span className="font-sans not-italic text-sm text-beige/70">
             (optional)
           </span>
-        </p>
+        </label>
         <textarea
+          id="review-text"
           value={reviewText}
           onChange={(e) => setReviewText(e.target.value)}
           placeholder="Write your thoughts here....."
           rows={5}
-          className="w-full bg-transparent border border-gold/30 p-3 text-white placeholder:text-gray-500 focus:outline-none focus:border-gold"
+          className="w-full bg-ink/40 border border-gold/30 p-3 text-cream placeholder:text-beige/50 focus:outline-none focus:border-gold transition-colors duration-300"
         />
       </div>
 
@@ -106,7 +109,7 @@ export default function ReviewModal({
           Cancel
         </Button>
 
-        {/* disabled until a star is chosen, since the rating is required. the text follows the heading, so editing says save changes. */}
+        {/* disabled until a star is chosen, since the rating is required. */}
         <Button
           variant="filled"
           onClick={handleSubmit}

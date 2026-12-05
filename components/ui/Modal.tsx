@@ -10,17 +10,25 @@ type ModalProps = {
 export default function Modal({ onClose, children }: ModalProps) {
   return (
     <>
-      {/* overlay, covers the whole screen, closes on click */}
-      <div onClick={onClose} className="fixed inset-0 bg-black/70 z-50" />
+      {/* a dark, slightly blurred layer over the page. clicking outside closes the modal. */}
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-ink/80 backdrop-blur-sm z-50"
+      />
 
-      <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
-        <div className="pointer-events-auto bg-black border border-gold/30 max-w-lg w-full p-8 relative">
-          {/* aria-label tells screen readers what the icon button does, since it has no text. */}
+      <div className="fixed inset-0 flex items-center justify-center z-50 px-4 pointer-events-none">
+        {/* role and aria-modal tell screen readers that this is a dialog on top of the page. */}
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="pointer-events-auto relative w-full max-w-lg p-8 bg-night border border-gold/40 shadow-[0_30px_80px_rgba(0,0,0,0.7)]"
+        >
+          {/* aria-label tells screen readers what the button does, since it only shows an icon. */}
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute top-4 right-4 text-gold hover:text-cream transition-colors cursor-pointer"
+            className="absolute top-4 right-4 text-gold hover:text-cream transition-colors duration-300 cursor-pointer"
           >
             <X aria-hidden className="size-5" />
           </button>

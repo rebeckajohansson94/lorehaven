@@ -17,7 +17,9 @@ export default function CurrentlyReading({ books }: CurrentlyReadingProps) {
   return (
     <section className="flex flex-col items-center gap-14 py-24">
       <div className="flex flex-col items-center gap-1 text-center">
-        <p className="font-display italic text-xl text-gold">Welcome back</p>
+        <p className="font-display italic text-2xl md:text-3xl text-gold">
+          Welcome back
+        </p>
         <h2 className="text-5xl md:text-6xl text-cream">Currently reading</h2>
       </div>
 
@@ -56,7 +58,7 @@ export default function CurrentlyReading({ books }: CurrentlyReadingProps) {
         </div>
       ) : (
         <div className="flex flex-col items-center gap-3 text-center">
-          {/* an empty dashed arch where the book will be. */}
+          {/* an empty dashed arch where a book will be. */}
           <div className="w-48 aspect-2/3 rounded-t-full border-2 border-dashed border-gold/40 flex items-center justify-center">
             <span className="text-gold text-2xl">+</span>
           </div>

@@ -167,7 +167,7 @@ export async function getBookById(id: string): Promise<Book | null> {
   return rawBook ? databaseBookToBook(rawBook) : null;
 }
 
-// gets four random books that share a genre with the given book.
+// gets five random books that share a genre with the given book.
 export async function getSimilarBooks(book: Book): Promise<Book[]> {
   const genres = book.categories ?? [];
 
@@ -182,11 +182,11 @@ export async function getSimilarBooks(book: Book): Promise<Book[]> {
 
   const genreBooks = await getGenreBooks(genre);
 
-  // removes the book itself, shuffles the rest and keeps four.
+  // removes the book itself, shuffles the rest and keeps five.
   return genreBooks
     .filter((genreBook) => genreBook.id !== book.id)
     .sort(() => Math.random() - 0.5)
-    .slice(0, 4);
+    .slice(0, 5);
 }
 
 // picks a random popular book from a random Lorehaven subgenre, or null if none was found.

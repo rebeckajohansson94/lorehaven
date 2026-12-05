@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import BookInfo from "@/components/features/book/BookInfo";
 import SimilarBooks from "@/components/features/book/SimilarBooks";
 import ReviewSection from "@/components/features/book/ReviewSection";
-import Divider from "@/components/ui/Divider";
 import { getSession } from "@/lib/session";
 import { getBookById, getSimilarBooks } from "@/services/hardcover";
 import { getLibraryBookStatus } from "@/services/library";
@@ -49,9 +48,7 @@ export default async function BookPage({ params }: BookPageProps) {
         shelfStatus={shelfStatus}
         averageRating={averageRating}
       />
-      <Divider />
       <SimilarBooks books={similarBooks} />
-      <Divider />
       <ReviewSection
         bookId={book.id}
         title={book.title}

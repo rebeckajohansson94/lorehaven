@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { useLibrary } from "@/hooks/useLibrary";
@@ -12,7 +13,11 @@ type ShelfButtonsProps = {
   shelfStatus: ShelfStatus | null;
 };
 
-// a separate client component, since buttons need the browser while the rest of the book page runs on the server.
+// shown instead of a button when the book is already on that shelf, so it doesn't look like a broken button.
+const statusStyle =
+  "inline-flex items-center gap-2 px-7 py-3 border border-gold/40 text-gold text-base font-medium tracking-wide";
+
+// a client component, since the buttons need clicks and hooks. the book page and BookInfo around it stay server components.
 export default function ShelfButtons({ book, shelfStatus }: ShelfButtonsProps) {
   const { user, isPending, signInWithGoogle } = useAuth();
   const { isSaving, error, saveToShelf } = useLibrary();
@@ -32,34 +37,50 @@ export default function ShelfButtons({ book, shelfStatus }: ShelfButtonsProps) {
 
   if (!user) {
     return (
-      <Button variant="filled" onClick={signInWithGoogle}>
-        Sign in to save this book
-      </Button>
+      <div>
+        <Button variant="filled" onClick={signInWithGoogle}>
+          Sign in to save this book
+        </Button>
+      </div>
     );
   }
 
   return (
     <div className="flex flex-col gap-3">
-      {/* disabled while saving, and when the book is already on that shelf. */}
-      <Button
-        variant="filled"
-        onClick={() => saveToShelf(shelfBook, "tbr")}
-        disabled={isSaving || shelfStatus === "tbr"}
-      >
-        {shelfStatus === "tbr" ? "On your TBR" : "Add to TBR"}
-      </Button>
+      {/* the buttons next to each other, wrapping on small screens. */}
+      <div className="flex flex-wrap gap-3">
+        {shelfStatus === "tbr" ? (
+          <span className={statusStyle}>
+            <Check size={16} aria-hidden="true" />
+            On your TBR
+          </span>
+        ) : (
+          <Button
+            variant="filled"
+            onClick={() => saveToShelf(shelfBook, "tbr")}
+            disabled={isSaving}
+          >
+            Add to TBR
+          </Button>
+        )}
 
-      <Button
-        variant="outline"
-        onClick={() => saveToShelf(shelfBook, "reading")}
-        disabled={isSaving || shelfStatus === "reading"}
-      >
-        {shelfStatus === "reading"
-          ? "Currently reading"
-          : "Set as currently reading"}
-      </Button>
+        {shelfStatus === "reading" ? (
+          <span className={statusStyle}>
+            <Check size={16} aria-hidden="true" />
+            Currently reading
+          </span>
+        ) : (
+          <Button
+            variant="outline"
+            onClick={() => saveToShelf(shelfBook, "reading")}
+            disabled={isSaving}
+          >
+            Set as currently reading
+          </Button>
+        )}
+      </div>
 
-      {error && <p className="text-sm text-gray-300">{error}</p>}
+      {error && <p className="text-sm text-beige">{error}</p>}
     </div>
   );
 }

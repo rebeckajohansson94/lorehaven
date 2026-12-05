@@ -31,7 +31,7 @@ export default function BookCard({ book }: BookCardProps) {
         <p className="font-display italic text-xl leading-tight transition-colors duration-300 group-hover:text-gold">
           {book.title}
         </p>
-        <p className="text-sm text-beige/70">{book.author}</p>
+        <p className="text-base text-beige/80">{book.author}</p>
       </div>
     </Link>
   );

@@ -63,7 +63,7 @@ export default function ShelfBookCard({
         >
           {book.title}
         </Link>
-        <p className="text-sm text-beige/70">{book.author}</p>
+        <p className="text-base text-beige/80">{book.author}</p>
       </div>
 
       <div className="flex flex-col items-center mt-2">{children}</div>
