@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<h1 align="center">✨ Lorehaven ✨</h1>
 
-## Getting Started
+<p align="center"><i>A sanctuary for the devoted fantasy reader</i> 📖</p>
 
-First, run the development server:
+<p align="center">
+  <a href="https://lorehaven-app.vercel.app"><b>Visit Lorehaven</b></a>
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<img width="1896" height="1027" alt="Skärmbild 2026-12-06 224455" src="https://github.com/user-attachments/assets/9be12f93-c8b1-49f6-9e1d-89ee1b535710" />
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Lorehaven is my degree project for the Frontend Developer program at Yrkeshögskolan i Borås. I read a lot of fantasy and romantasy, so I wanted to build something for readers like me: a place to discover new books, keep track of what you're reading and share your thoughts.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📚 Features
 
-## Learn More
+- Search for fantasy books by title or author
+- Browse the most-read books in four subgenres: Romantasy, Dark Fantasy, Epic Fantasy and Urban Fantasy
+- Get a random book suggestion on the home page
+- Book pages with description, genres and similar books
+- Sign in with Google
+- Save books to your shelves: Currently reading, To be read and Read
+- Rate and review books. Book pages show both Lorehaven's own average rating and the rating from Hardcover
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Tech stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Next.js** (App Router) with **TypeScript**
+- **Tailwind CSS** for styling
+- **Better Auth** for the Google sign in
+- **MySQL** for users, shelves and reviews. Hosted on **TiDB Cloud**, which works like MySQL
+- **Hardcover API** (GraphQL) for all book data
+- **Vercel** for hosting
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🕯️ Run it locally
 
-## Deploy on Vercel
+You need Node.js and a MySQL database.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Clone the repo and install the packages:
+   ```bash
+   git clone https://github.com/rebeckajohansson94/lorehaven.git
+   cd lorehaven
+   npm install
+   ```
+2. Copy `.env.example` to `.env.local` and fill in your own values. You need a Google Cloud OAuth client and a Hardcover API key.
+3. Create a database called `lorehaven` in MySQL.
+4. Create Better Auth's tables (user, session, account and verification):
+   ```bash
+   npx auth@latest migrate
+   ```
+5. Create Lorehaven's own tables by running `database/schema.sql` in the `lorehaven` database.
+6. Start the app:
+   ```bash
+   npm run dev
+   ```
+   and open [localhost:3000](http://localhost:3000).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🌿 Credits
+
+- Book data from the [Hardcover API](https://hardcover.app)
+- Background images created with AI (Google Gemini)
+
+---
+
+<p align="center">© 2026 Rebecka Johansson</p>
