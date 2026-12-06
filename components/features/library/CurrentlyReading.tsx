@@ -10,7 +10,7 @@ type CurrentlyReadingProps = {
   books: LibraryBook[];
 };
 
-// the books the user is reading right now, shown in My Library and on the home page.
+// shown both in My Library and on the home page.
 export default function CurrentlyReading({ books }: CurrentlyReadingProps) {
   const { isSaving, error, saveToShelf, removeBook } = useLibrary();
 
@@ -25,12 +25,10 @@ export default function CurrentlyReading({ books }: CurrentlyReadingProps) {
 
       {error && <p className="text-sm text-beige">{error}</p>}
 
-      {/* the books, or an empty state if there are none. */}
       {books.length > 0 ? (
-        // centered, and more books line up next to each other.
         <div className="flex flex-wrap justify-center gap-12">
           {books.map((book) => (
-            // the same card as on the shelves, but without the shelf.
+            // the same card as on the shelves, but without the shelf under it.
             <div key={book.bookId} className="w-60">
               <ShelfBookCard
                 book={book}
@@ -38,12 +36,11 @@ export default function CurrentlyReading({ books }: CurrentlyReadingProps) {
                 showShelf={false}
               >
                 <div className="flex flex-col items-center gap-3 mt-2">
-                  {/* goes straight to the reviews on the book page. */}
+                  {/* #reviews goes straight to the reviews on the book page. */}
                   <Link href={`/book/${book.bookId}#reviews`}>
                     <Button variant="filled">Write a review</Button>
                   </Link>
 
-                  {/* moves the book to the read shelf. */}
                   <Button
                     variant="text"
                     onClick={() => saveToShelf(book, "read")}
@@ -58,7 +55,6 @@ export default function CurrentlyReading({ books }: CurrentlyReadingProps) {
         </div>
       ) : (
         <div className="flex flex-col items-center gap-3 text-center">
-          {/* an empty dashed arch where a book will be. */}
           <div className="w-48 aspect-2/3 rounded-t-full border-2 border-dashed border-gold/40 flex items-center justify-center">
             <span className="text-gold text-2xl">+</span>
           </div>

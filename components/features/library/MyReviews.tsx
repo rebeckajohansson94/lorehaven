@@ -18,13 +18,9 @@ type MyReviewsProps = {
 
 export default function MyReviews({ reviews }: MyReviewsProps) {
   const { isSaving, error, removeReview } = useReview();
-
   // the review being edited, or null when the modal is closed.
   const [editingReview, setEditingReview] = useState<Review | null>(null);
-
-  // shows 5 reviews at a time.
   const { visibleItems, hasMore, loadMore } = usePagination(reviews, 5);
-
   // asks first, since a deleted review cannot be brought back.
   function handleDelete(review: Review) {
     if (window.confirm(`Delete your review of ${review.title}?`)) {
@@ -35,7 +31,6 @@ export default function MyReviews({ reviews }: MyReviewsProps) {
   return (
     // extra space at the top on bigger screens, to make room for the branch.
     <section className="relative pt-16 md:pt-56 pb-24">
-      {/* the branch and fireflies, only on bigger screens. */}
       <div
         aria-hidden="true"
         className="hidden md:block absolute top-0 left-1/2 w-screen h-96 -translate-x-1/2 pointer-events-none"
@@ -103,7 +98,7 @@ export default function MyReviews({ reviews }: MyReviewsProps) {
                   </div>
                 </div>
 
-                {/* the text is optional, so it is only shown if there is one. */}
+                {/* the text is optional, so only shown if the user wrote one. */}
                 {review.reviewText && (
                   <p className="font-display italic text-xl leading-relaxed text-cream/90 max-w-3xl">
                     &ldquo;{review.reviewText}&rdquo;

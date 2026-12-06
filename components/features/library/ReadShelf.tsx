@@ -25,7 +25,6 @@ export default function ReadShelf({ books }: ReadShelfProps) {
 
       {error && <p className="text-sm text-beige mb-4">{error}</p>}
 
-      {/* the books, or an empty message. */}
       {books.length > 0 ? (
         <div className="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-16 px-3">
           {books.map((book) => (
@@ -34,7 +33,7 @@ export default function ReadShelf({ books }: ReadShelfProps) {
               book={book}
               onRemove={() => removeBook(book.bookId)}
             >
-              {/* goes straight to the reviews on the book page. */}
+              {/* #reviews goes straight to the reviews on the book page. */}
               <Link
                 href={`/book/${book.bookId}#reviews`}
                 className="text-base font-medium tracking-wide text-gold underline underline-offset-4 decoration-gold/50 hover:text-cream hover:decoration-cream transition duration-300"

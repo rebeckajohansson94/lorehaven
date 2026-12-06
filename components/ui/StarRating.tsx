@@ -4,10 +4,8 @@ type StarRatingProps = {
   rating: number;
 };
 
-// the five star positions shown for every rating.
 const stars = [1, 2, 3, 4, 5];
 
-// a rating shown as five stars, filled up to the rating.
 export default function StarRating({ rating }: StarRatingProps) {
   // rounds to a whole star, for example 4.3 becomes 4 filled stars.
   const filledStars = Math.round(rating);

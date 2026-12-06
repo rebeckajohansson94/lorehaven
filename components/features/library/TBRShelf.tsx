@@ -25,7 +25,6 @@ export default function TBRShelf({ books }: TBRShelfProps) {
 
       {error && <p className="text-sm text-beige mb-4">{error}</p>}
 
-      {/* the books, or an empty message. */}
       {books.length > 0 ? (
         <div className="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-16 px-3">
           {books.map((book) => (
@@ -34,7 +33,6 @@ export default function TBRShelf({ books }: TBRShelfProps) {
               book={book}
               onRemove={() => removeBook(book.bookId)}
             >
-              {/* moves the book to currently reading. */}
               <Button
                 variant="text"
                 onClick={() => saveToShelf(book, "reading")}

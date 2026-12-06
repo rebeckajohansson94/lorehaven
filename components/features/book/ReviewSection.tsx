@@ -31,7 +31,6 @@ export default function ReviewSection({
 }: ReviewSectionProps) {
   const { signInWithGoogle } = useAuth();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  // shows 5 reviews at a time.
   const { visibleItems, hasMore, loadMore } = usePagination(reviews, 5);
 
   return (
@@ -47,7 +46,7 @@ export default function ReviewSection({
       </div>
 
       <div className="flex flex-col md:flex-row gap-12">
-        <div className="w-56 shrink-0 flex flex-col gap-4">
+        <div className="w-56 mx-auto md:mx-0 shrink-0 flex flex-col gap-4">
           {/* Lorehaven's own average rating, calculated with AVG() in the database. */}
           <div className="p-2 border border-gold/40 rounded-t-full">
             <div className="aspect-4/5 rounded-t-full border border-gold/15 bg-ink bg-[radial-gradient(ellipse_85%_55%_at_50%_100%,rgba(216,188,130,0.2),transparent_70%)] flex flex-col items-center justify-center gap-3 px-4 text-center">
@@ -94,7 +93,7 @@ export default function ReviewSection({
                     {review.username}
                   </p>
                   <StarRating rating={review.rating} />
-                  {/* the text is optional, so it is only shown if the user wrote one. shown like a small quote. */}
+                  {/* the text is optional, so only shown if the user wrote one. */}
                   {review.reviewText && (
                     <p className="font-display italic text-xl leading-relaxed text-cream/90 max-w-3xl mt-1">
                       &ldquo;{review.reviewText}&rdquo;

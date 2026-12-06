@@ -39,7 +39,7 @@ export default function BookSuggestion() {
       : book.description;
 
   return (
-    // full width section with a soft golden glow behind the book.
+    // full width, even inside the centered page, with a soft golden glow behind the book.
     <section className="w-screen relative left-1/2 ml-[-50vw] overflow-hidden text-cream bg-[radial-gradient(ellipse_40%_50%_at_72%_50%,rgba(216,188,130,0.13),transparent_70%)]">
       {/* a faint diagonal beam of light that fades out at the top and bottom. */}
       <div
@@ -49,7 +49,6 @@ export default function BookSuggestion() {
 
       <Fireflies />
 
-      {/* a mossy branch hanging in from the right, only on bigger screens. */}
       <Image
         src="/images/branch.webp"
         alt=""
@@ -59,20 +58,22 @@ export default function BookSuggestion() {
         className="hidden md:block absolute top-4 -right-20 w-6xl max-w-none h-auto -scale-x-100 brightness-75 pointer-events-none"
       />
 
-      {/* relative keeps the content above the decoration. */}
-      <div className="relative max-w-7xl mx-auto px-6 flex items-center gap-20 py-28">
+      {/* relative keeps the content above the decoration. reversed on mobile, so the cover comes first. */}
+      <div className="relative max-w-7xl mx-auto px-6 flex flex-col-reverse md:flex-row md:items-center gap-12 md:gap-20 py-20 md:py-28">
         <div className="flex-1 flex flex-col gap-7">
           <div className="flex flex-col gap-1">
             <p className="font-display italic text-xl text-gold">
               Tonight&apos;s pick
             </p>
-            <h2 className="text-6xl text-cream">Lorehaven suggests</h2>
+            <h2 className="text-5xl md:text-6xl text-cream">
+              Lorehaven suggests
+            </h2>
           </div>
 
           <div className="flex flex-col gap-1">
             <Link
               href={`/book/${book.id}`}
-              className="font-display italic text-4xl hover:text-gold transition-colors duration-300"
+              className="font-display italic text-3xl md:text-4xl hover:text-gold transition-colors duration-300"
             >
               {book.title}
             </Link>
@@ -103,7 +104,6 @@ export default function BookSuggestion() {
           </div>
 
           <div className="flex gap-3 mt-2">
-            {/* disabled while saving and after the book is added. */}
             <Button
               variant="filled"
               onClick={addToTbr}
@@ -121,7 +121,7 @@ export default function BookSuggestion() {
           {saveError && <p className="text-sm">{saveError}</p>}
         </div>
 
-        <div className="w-86 shrink-0 p-2 border border-gold/60 rounded-t-full shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
+        <div className="w-64 md:w-86 mx-auto md:mx-0 shrink-0 p-2 border border-gold/60 rounded-t-full shadow-[0_30px_60px_rgba(0,0,0,0.55)]">
           <Link href={`/book/${book.id}`} className="group block">
             <BookCover
               coverUrl={book.coverUrl}
