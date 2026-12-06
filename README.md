@@ -9,7 +9,7 @@
 <img width="1896" height="1027" alt="Skärmbild 2026-12-06 224455" src="https://github.com/user-attachments/assets/9be12f93-c8b1-49f6-9e1d-89ee1b535710" />
 
 
-Lorehaven is my degree project for the Frontend Developer program at Yrkeshögskolan i Borås. I read a lot of fantasy and romantasy, so I wanted to build something for readers like me: a place to discover new books, keep track of what you're reading and share your thoughts.
+Lorehaven is a full-stack web app and my degree project for the Frontend Developer program at Yrkeshögskolan i Borås. I read a lot of fantasy and romantasy, so I wanted to build something for readers like me: a place to discover new books, keep track of what you're reading and share your thoughts.
 
 ## 📚 Features
 
