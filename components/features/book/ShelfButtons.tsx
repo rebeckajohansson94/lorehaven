@@ -13,6 +13,33 @@ type ShelfButtonsProps = {
   shelfStatus: ShelfStatus | null;
 };
 
+// one button per shelf. savedLabel is shown when the book is already on that shelf.
+const shelves: {
+  status: ShelfStatus;
+  label: string;
+  savedLabel: string;
+  variant: "filled" | "outline";
+}[] = [
+  {
+    status: "tbr",
+    label: "Add to TBR",
+    savedLabel: "On your TBR",
+    variant: "filled",
+  },
+  {
+    status: "reading",
+    label: "Set as currently reading",
+    savedLabel: "Currently reading",
+    variant: "outline",
+  },
+  {
+    status: "read",
+    label: "Mark as read",
+    savedLabel: "Read",
+    variant: "outline",
+  },
+];
+
 // shown instead of a button when the book is already on that shelf, so it doesn't look like a broken button.
 const statusStyle =
   "inline-flex items-center gap-2 px-7 py-3 border border-gold/40 text-gold text-base font-medium tracking-wide";
@@ -47,36 +74,23 @@ export default function ShelfButtons({ book, shelfStatus }: ShelfButtonsProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      {/* the buttons next to each other, wrapping on small screens. */}
       <div className="flex flex-wrap gap-3">
-        {shelfStatus === "tbr" ? (
-          <span className={statusStyle}>
-            <Check size={16} aria-hidden="true" />
-            On your TBR
-          </span>
-        ) : (
-          <Button
-            variant="filled"
-            onClick={() => saveToShelf(shelfBook, "tbr")}
-            disabled={isSaving}
-          >
-            Add to TBR
-          </Button>
-        )}
-
-        {shelfStatus === "reading" ? (
-          <span className={statusStyle}>
-            <Check size={16} aria-hidden="true" />
-            Currently reading
-          </span>
-        ) : (
-          <Button
-            variant="outline"
-            onClick={() => saveToShelf(shelfBook, "reading")}
-            disabled={isSaving}
-          >
-            Set as currently reading
-          </Button>
+        {shelves.map((shelf) =>
+          shelfStatus === shelf.status ? (
+            <span key={shelf.status} className={statusStyle}>
+              <Check size={16} aria-hidden="true" />
+              {shelf.savedLabel}
+            </span>
+          ) : (
+            <Button
+              key={shelf.status}
+              variant={shelf.variant}
+              onClick={() => saveToShelf(shelfBook, shelf.status)}
+              disabled={isSaving}
+            >
+              {shelf.label}
+            </Button>
+          ),
         )}
       </div>
 

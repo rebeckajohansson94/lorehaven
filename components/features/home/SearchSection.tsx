@@ -35,7 +35,14 @@ export default function SearchSection({
           </h2>
         </div>
 
-        <div className="flex items-center w-full md:max-w-lg p-2 border border-gold/40 bg-ink/40 focus-within:border-gold transition-colors duration-300">
+        {/* a form, so pressing Enter in the field also searches. preventDefault stops the page from reloading. */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            searchByText(searchText);
+          }}
+          className="flex items-center w-full md:max-w-lg p-2 border border-gold/40 bg-ink/40 focus-within:border-gold transition-colors duration-300"
+        >
           <Search size={18} className="ml-3 text-beige/60" aria-hidden="true" />
           <input
             type="text"
@@ -48,7 +55,7 @@ export default function SearchSection({
           <Button variant="filled" onClick={() => searchByText(searchText)}>
             Search
           </Button>
-        </div>
+        </form>
       </div>
 
       <div className="flex items-center gap-6">
