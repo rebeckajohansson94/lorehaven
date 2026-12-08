@@ -98,7 +98,7 @@ export default function ReviewModal({
           onChange={(e) => setReviewText(e.target.value)}
           placeholder="Write your thoughts here....."
           rows={5}
-          className="w-full bg-ink/40 border border-gold/30 p-3 text-cream placeholder:text-beige/50 focus:outline-none focus:border-gold transition-colors duration-300"
+          className="w-full bg-ink/40 border border-gold/30 p-3 text-cream placeholder:text-beige/70 focus:outline-none focus:border-gold transition-colors duration-300"
         />
       </div>
 
