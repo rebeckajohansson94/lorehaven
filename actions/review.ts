@@ -38,7 +38,7 @@ export async function saveReviewAction(
   // saves an empty or space-only text as null, so "no text" is always stored the same way.
   const reviewText = review.reviewText?.trim() || null;
 
-  // the user id comes from the session, never from the browser, so users can only write reviews as themselves.
+  // saves the review as the user in Better Auth's session, so nobody can review as someone else.
   await saveReview(session.user.id, { ...review, reviewText });
   refreshReviewPages(review.bookId);
 

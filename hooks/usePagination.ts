@@ -1,4 +1,4 @@
-// shows a list a few items at a time, with "load more" showing more. used by the search results, the reviews and My Reviews.
+// shows the given number of items (perPage) at first, and the same amount again each time "load more" is clicked. used by the search results, the reviews and My Reviews.
 
 import { useState } from "react";
 
